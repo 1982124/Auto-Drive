@@ -1,0 +1,3064 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUTO-ÉCOLE IMMERSIVE — Code de la Route & Conduite</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#1A1D24;--bg2:#242933;--bg3:#2d3340;
+  --yellow:#FFCC00;--yellow-dim:#FFB800;
+  --blue:#0053A0;--green:#00E676;--red:#FF1744;
+  --text:#F1F5F9;--text2:#9CA3AF;--text3:#6B7280;
+  --border:rgba(255,255,255,0.06);
+}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--yellow);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(26,29,36,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 20px}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:56px}
+.nav-logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;letter-spacing:1px;text-transform:uppercase}
+.nav-logo-icon{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--yellow),var(--yellow-dim));display:flex;align-items:center;justify-content:center;font-size:16px}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap}
+.nav-link{padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;color:var(--text2);cursor:pointer;transition:all .2s;border:none;background:none;white-space:nowrap}
+.nav-link:hover{color:var(--text);background:rgba(255,255,255,0.06)}
+.nav-link.active{color:var(--yellow);background:rgba(255,204,0,0.1)}
+.nav-burger{display:none;background:none;border:none;color:var(--yellow);font-size:22px;cursor:pointer;padding:4px}
+@media(max-width:900px){
+  .nav-links{display:none;position:absolute;top:56px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--border);padding:12px;flex-direction:column}
+  .nav-links.open{display:flex}
+  .nav-burger{display:block}
+}
+
+/* CONTAINER */
+.container{max-width:1100px;margin:0 auto;padding:80px 20px 40px}
+
+/* HERO */
+.hero{text-align:center;padding:60px 20px 50px}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:20px;background:rgba(255,204,0,0.08);border:1px solid rgba(255,204,0,0.2);font-size:11px;font-weight:600;color:var(--yellow);margin-bottom:20px;letter-spacing:1px;text-transform:uppercase}
+.hero h1{font-size:clamp(28px,5vw,48px);font-weight:900;margin-bottom:12px;letter-spacing:-1px}
+.hero h1 span{background:linear-gradient(135deg,var(--yellow),var(--yellow-dim));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--text2);font-size:15px;max-width:560px;margin:0 auto;line-height:1.7}
+
+/* SECTION */
+.section{margin-bottom:60px}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.section-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.section-title{font-size:22px;font-weight:800;letter-spacing:-0.5px}
+.section-desc{color:var(--text2);font-size:13px;margin-top:2px}
+.section-badge{margin-left:auto;padding:4px 10px;border-radius:6px;font-size:10px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase}
+
+/* CARD */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:16px;transition:all .2s}
+.card:hover{border-color:rgba(255,255,255,0.1)}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+
+/* LESSON */
+.lesson-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:20px}
+.lesson-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.lesson-meta{flex:1}
+.lesson-title{font-size:18px;font-weight:700;margin-bottom:4px}
+.lesson-desc{color:var(--text2);font-size:13px}
+.lesson-time{display:inline-flex;align-items:center;gap:4px;color:var(--text3);font-size:11px;margin-top:6px;padding:3px 8px;background:rgba(255,255,255,0.04);border-radius:6px}
+.lesson-section{background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:12px}
+.lesson-section-title{font-size:15px;font-weight:700;color:var(--yellow);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.lesson-section-content{color:var(--text2);font-size:14px;line-height:1.8}
+.lesson-section-content p{margin-bottom:12px}
+.key-points{background:rgba(0,230,118,0.05);border:1px solid rgba(0,230,118,0.15);border-radius:10px;padding:16px;margin:16px 0}
+.key-points h4{color:var(--green);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px}
+.key-points li{color:var(--text2);font-size:13px;margin-bottom:6px;padding-left:16px;position:relative}
+.key-points li::before{content:'';position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--green)}
+.tip-box{background:rgba(255,204,0,0.05);border:1px solid rgba(255,204,0,0.15);border-radius:10px;padding:16px;margin:16px 0;font-size:13px;color:var(--text2)}
+.tip-box strong{color:var(--yellow);font-size:12px;text-transform:uppercase;letter-spacing:0.5px}
+
+/* QUIZ */
+.quiz-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:20px}
+.quiz-num{font-size:11px;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.quiz-category{display:inline-block;padding:3px 8px;border-radius:6px;font-size:10px;font-weight:600;margin-bottom:12px}
+.quiz-question{font-size:16px;font-weight:600;margin-bottom:6px;line-height:1.6}
+.quiz-difficulty{font-size:11px;color:var(--text3);margin-bottom:16px}
+.quiz-img{width:100%;max-width:400px;border-radius:10px;margin-bottom:16px;border:1px solid var(--border)}
+.quiz-options{display:flex;flex-direction:column;gap:8px}
+.quiz-option{padding:12px 16px;border-radius:10px;border:1px solid var(--border);font-size:14px;display:flex;align-items:flex-start;gap:10px;transition:all .15s}
+.quiz-option-letter{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;background:rgba(255,255,255,0.06)}
+.quiz-option.correct{border-color:rgba(0,230,118,0.3);background:rgba(0,230,118,0.06)}
+.quiz-option.correct .quiz-option-letter{background:rgba(0,230,118,0.2);color:var(--green)}
+.quiz-explanation{margin-top:16px;padding:16px;background:rgba(0,83,160,0.06);border:1px solid rgba(0,83,160,0.15);border-radius:10px;font-size:13px;color:var(--text2);line-height:1.7}
+.quiz-explanation strong{color:var(--blue)}
+
+/* SIGNS */
+.sign-category-header{display:flex;align-items:center;gap:14px;padding:20px;background:var(--bg2);border:1px solid var(--border);border-radius:14px;margin-bottom:16px}
+.sign-category-icon{font-size:28px}
+.sign-category-title{font-size:17px;font-weight:700}
+.sign-category-desc{font-size:12px;color:var(--text2);margin-top:2px}
+.sign-category-meta{display:flex;gap:12px;margin-top:6px;flex-wrap:wrap}
+.sign-meta-tag{font-size:10px;padding:2px 8px;border-radius:4px;background:rgba(255,255,255,0.04);color:var(--text3)}
+.sign-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-bottom:24px}
+.sign-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px;transition:all .2s}
+.sign-card:hover{border-color:rgba(255,255,255,0.12)}
+.sign-card-img{width:100%;height:120px;object-fit:contain;border-radius:8px;background:#111318;margin-bottom:12px;padding:8px}
+.sign-card-name{font-size:14px;font-weight:700;margin-bottom:6px}
+.sign-card-type{font-size:11px;color:var(--text3);margin-bottom:8px}
+.sign-card-desc{font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:10px}
+.sign-detail{font-size:11px;padding:8px 10px;background:rgba(255,255,255,0.02);border-radius:8px;color:var(--text3);line-height:1.6}
+.sign-detail strong{color:var(--text2)}
+
+/* VEHICLE CHECK */
+.check-group{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:20px}
+.check-group-title{font-size:16px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.check-zone{margin-bottom:16px;padding:16px;background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:10px}
+.check-zone-title{font-size:13px;font-weight:700;color:var(--yellow);margin-bottom:8px}
+.check-item{font-size:12px;color:var(--text2);padding-left:16px;position:relative;margin-bottom:4px}
+.check-item::before{content:'☐';position:absolute;left:0;top:0;color:var(--text3)}
+.check-tip{font-size:12px;color:var(--text3);padding:10px;background:rgba(255,204,0,0.04);border-left:3px solid rgba(255,204,0,0.3);border-radius:0 8px 8px 0;margin-top:10px;line-height:1.6}
+
+/* TOC */
+.toc{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:24px;margin:30px 0 40px}
+.toc h3{font-size:14px;font-weight:700;color:var(--yellow);margin-bottom:16px;text-transform:uppercase;letter-spacing:1px}
+.toc-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.toc-list li a{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;font-size:13px;color:var(--text2);transition:all .15s}
+.toc-list li a:hover{background:rgba(255,255,255,0.04);color:var(--text);text-decoration:none}
+
+/* COUNTRIES */
+.countries-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:20px 0}
+.country-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center}
+.country-flag{font-size:36px;margin-bottom:8px}
+.country-name{font-size:14px;font-weight:600}
+.country-code{font-size:11px;color:var(--text3);font-family:monospace;text-transform:uppercase}
+
+/* PERMITS */
+.permits-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:20px 0}
+.permit-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center}
+.permit-code{font-size:16px;font-weight:800;padding:6px 12px;border-radius:8px;background:rgba(0,83,160,0.15);color:var(--text);display:inline-block;margin-bottom:8px}
+.permit-name{font-size:13px;font-weight:600;margin-bottom:4px}
+.permit-desc{font-size:11px;color:var(--text3)}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:3px}
+
+/* PRINT */
+@media print{.nav{display:none}.container{padding-top:20px}}
+
+/* FOOTER */
+.footer{text-align:center;padding:40px 20px;border-top:1px solid var(--border);color:var(--text3);font-size:11px}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <div class="nav-logo-icon">🚗</div>
+      <div>Auto-École<br><span style="color:var(--yellow);font-size:10px;letter-spacing:2px">IMMERSIVE</span></div>
+    </div>
+    <button class="nav-burger" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Menu">☰</button>
+    <div class="nav-links" id="navLinks">
+      <button class="nav-link active" onclick="goTo('onboarding')">Démarrer</button>
+      <button class="nav-link" onclick="goTo('formation')">Formation</button>
+      <button class="nav-link" onclick="goTo('quiz')">Quiz</button>
+      <button class="nav-link" onclick="goTo('signs')">Panneaux</button>
+      <button class="nav-link" onclick="goTo('vehicle')">Véhicule</button>
+      <button class="nav-link" onclick="goTo('tips')">Conseils</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<div class="hero">
+  <div class="hero-badge">Formation complète au code de la route</div>
+  <h1>AUTO-ÉCOLE <span>IMMERSIVE</span></h1>
+  <p>Votre parcours complet vers le permis de conduire. Formation interactive, quiz détaillés, panneaux de signalisation et vérifications techniques — tout le contenu visible et accessible.</p>
+</div>
+
+<!-- ═══════════════════ TABLE DES MATIÈRES ═══════════════════ -->
+<div class="toc">
+  <h3>Table des matières</h3>
+  <ul class="toc-list">
+    <li><a href="#onboarding">🌍 Onboarding — Choix pays & catégorie</a></li>
+    <li><a href="#lesson-signalisation">🚦 1. La Signalisation Routiere</a></li>
+    <li><a href="#lesson-priorites">⚡ 2. Les Regles de Priorite</a></li>
+    <li><a href="#lesson-intersections">🔀 3. Les Intersections et Carrefours</a></li>
+    <li><a href="#lesson-stationnement">🅿️ 4. Le Stationnement</a></li>
+    <li><a href="#lesson-vitesses-distances">🏎️ 5. Vitesses et Distances de Securite</a></li>
+    <li><a href="#lesson-vehicule-equipements">🔧 6. Le Vehicule et ses Equipements</a></li>
+    <li><a href="#lesson-conditions-speciales">🌧️ 7. Conduite en Conditions Speciales</a></li>
+    <li><a href="#lesson-premiers-secours">🚑 8. Premiers Secours et Securite Routiere</a></li>
+    <li><a href="#quiz">📝 Quiz — 40 questions & réponses</a></li>
+    <li><a href="#signs-danger">⚠️ Panneaux : Panneaux de danger</a></li>
+    <li><a href="#signs-interdiction">🚫 Panneaux : Panneaux d'interdiction</a></li>
+    <li><a href="#signs-obligation">🔷 Panneaux : Panneaux d'obligation</a></li>
+    <li><a href="#signs-priorite">🔶 Panneaux : Panneaux de priorite</a></li>
+    <li><a href="#signs-indication">ℹ️ Panneaux : Panneaux d'indication</a></li>
+    <li><a href="#signs-direction">🗺️ Panneaux : Panneaux de direction</a></li>
+    <li><a href="#signs-feux">🚦 Panneaux : Feux tricolores</a></li>
+    <li><a href="#signs-marquage">📏 Panneaux : Marquage au sol</a></li>
+    <li><a href="#signs-temporaire">🚧 Panneaux : Signalisation temporaire</a></li>
+    <li><a href="#signs-balise">🔍 Panneaux : Balises et equipements</a></li>
+    <li><a href="#vehicle">🔍 Vérifications du véhicule</a></li>
+    <li><a href="#tips">💡 Conseils pour l'examen</a></li>
+  </ul>
+</div>
+
+
+<div id="onboarding" class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(255,204,0,0.1)">🌍</div>
+    <div>
+      <div class="section-title">Onboarding — Votre Profil</div>
+      <div class="section-desc">Sélectionnez votre pays et votre catégorie de permis pour un contenu adapté</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:20px">
+    <h3 style="font-size:15px;font-weight:700;margin-bottom:16px;color:var(--yellow)">Pays disponibles</h3>
+    <div class="countries-grid">
+      <div class="country-card">
+        <div class="country-flag">🇫🇷</div>
+        <div class="country-name">France</div>
+        <div class="country-code">FR</div>
+      </div>
+      <div class="country-card">
+        <div class="country-flag">🇧🇪</div>
+        <div class="country-name">Belgique</div>
+        <div class="country-code">BE</div>
+      </div>
+      <div class="country-card">
+        <div class="country-flag">🇨🇭</div>
+        <div class="country-name">Suisse</div>
+        <div class="country-code">CH</div>
+      </div>
+      <div class="country-card">
+        <div class="country-flag">🇨🇦</div>
+        <div class="country-name">Canada</div>
+        <div class="country-code">CA</div>
+      </div>
+      <div class="country-card">
+        <div class="country-flag">🇲🇦</div>
+        <div class="country-name">Maroc</div>
+        <div class="country-code">MA</div>
+      </div>
+      <div class="country-card">
+        <div class="country-flag">🇸🇳</div>
+        <div class="country-name">Sénégal</div>
+        <div class="country-code">SN</div>
+      </div>
+      <div class="country-card">
+        <div class="country-flag">🇨🇮</div>
+        <div class="country-name">Côte d'Ivoire</div>
+        <div class="country-code">CI</div>
+      </div>
+      <div class="country-card">
+        <div class="country-flag">🇨🇲</div>
+        <div class="country-name">Cameroun</div>
+        <div class="country-code">CM</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="font-size:15px;font-weight:700;margin-bottom:8px;color:var(--yellow)">Catégories de permis — France</h3>
+    <p style="font-size:12px;color:var(--text2);margin-bottom:16px">Les catégories disponibles varient selon le pays. Voici les catégories françaises :</p>
+    <div class="permits-grid">
+      <div class="permit-card">
+        <div class="permit-code">A</div>
+        <div class="permit-name">Permis A</div>
+        <div class="permit-desc">Moto toutes cylindrées</div>
+      </div>
+      <div class="permit-card">
+        <div class="permit-code">A1</div>
+        <div class="permit-name">Permis A1</div>
+        <div class="permit-desc">Moto 125cc</div>
+      </div>
+      <div class="permit-card">
+        <div class="permit-code">A2</div>
+        <div class="permit-name">Permis A2</div>
+        <div class="permit-desc">Moto puissance limitée (35kW)</div>
+      </div>
+      <div class="permit-card">
+        <div class="permit-code">B</div>
+        <div class="permit-name">Permis B</div>
+        <div class="permit-desc">Voiture</div>
+      </div>
+      <div class="permit-card">
+        <div class="permit-code">B1</div>
+        <div class="permit-name">Permis B1</div>
+        <div class="permit-desc">Quad</div>
+      </div>
+      <div class="permit-card">
+        <div class="permit-code">C</div>
+        <div class="permit-name">Permis C</div>
+        <div class="permit-desc">Poids lourd</div>
+      </div>
+      <div class="permit-card">
+        <div class="permit-code">D</div>
+        <div class="permit-name">Permis D</div>
+        <div class="permit-desc">Transport de personnes</div>
+      </div>
+      <div class="permit-card">
+        <div class="permit-code">EB</div>
+        <div class="permit-name">Permis EB</div>
+        <div class="permit-desc">Remorque + voiture</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(0,230,118,0.1)">📚</div>
+    <div>
+      <div class="section-title">Parcours de Formation</div>
+      <div class="section-desc">8 leçons progressives pour maîtriser le code de la route</div>
+    </div>
+    <div class="section-badge" style="background:rgba(0,230,118,0.1);color:var(--green)">8 leçons</div>
+  </div>
+
+  <div id="lesson-signalisation" class="card" style="margin-bottom:24px">
+    <div class="lesson-header">
+      <div class="lesson-icon" style="background:#FF174415;border:1px solid #FF174430">🚦</div>
+      <div class="lesson-meta">
+        <div class="lesson-title">Leçon 1 — La Signalisation Routiere</div>
+        <div class="lesson-desc">Comprendre tous les panneaux de signalisation : danger, obligation, interdiction et indication.</div>
+        <div class="lesson-time">⏱ 15 min de lecture</div>
+      </div>
+    </div>
+
+    <div class="lesson-section">
+      <div class="lesson-section-title">📖 Les Panneaux de Danger</div>
+      <div class="lesson-section-content">
+        <p>Les panneaux de danger sont de forme triangulaire avec un fond blanc, un bord rouge epais et un pictogramme noir au centre. Ils signalent un risque ou un danger a proximite. Le conducteur doit adapter sa vitesse et sa vigilance en consequence.</p><p>Ces panneaux sont places a une distance reglementaire du danger qu&#39;ils annoncent. En agglomeration, ils sont generalement installes a 50 metres avant le danger. Hors agglomeration, la distance peut aller jusqu&#39;a 150 metres.</p><p>Parmi les panneaux de danger les plus courants, on trouve : le virage dangereux, la descente dangereuse, le passage a niveau, le passage pour pietons, les travaux, et le franchissement de cours d&#39;eau. Il existe egalement des panneaux de danger complementaires qui precisent la nature du danger (ex : pietons, enfants, animaux sauvages, chute de pierres).</p>
+      </div>
+
+      <div class="key-points">
+        <h4>Points clés à retenir</h4>
+        <ul style="list-style:none">
+          <li>Forme triangulaire avec bord rouge et fond blanc</li>
+          <li>Signalent un danger a proximite</li>
+          <li>Installes avant le danger a une distance reglementaire</li>
+          <li>Le pictogramme noir indique la nature du danger</li>
+          <li>Il faut ralentir et redoubler de vigilance</li>
+        </ul>
+      </div>
+      <div class="tip-box"><strong>💡 Conseil :</strong> Pour memoriser les panneaux de danger, retenez que le triangle est la forme d&#39;alerte universelle. Le rouge signifie l&#39;attention requise et le pictogramme noir decrit precisement le type de danger.</div>
+    </div>
+
+    <div class="lesson-section">
+      <div class="lesson-section-title">📖 Les Panneaux d&#39;Obligation</div>
+      <div class="lesson-section-content">
+        <p>Les panneaux d&#39;obligation sont de forme circulaire avec un fond bleu, un bord blanc et un pictogramme blanc au centre. Ils imposent une action ou un comportement specifique au conducteur.</p><p>L&#39;obligation la plus connue est le panneau d&#39;obligation de tourner a droite ou a gauche. On trouve egalement le panneau d&#39;obligation d&#39;aller tout droit, le sens interdit dans les deux sens, et le panneau d&#39;obligation de contourner l&#39;obstacle par la gauche ou la droite.</p><p>Les bandes diagonales bleues et blanches sur un panneau circulaire signifient la fin d&#39;une obligation precedente. Les panneaux d&#39;obligation se trouvent souvent aux carrefours, aux ronds-points et aux entrees de zones specifiques.</p><p>Il est important de noter que le non-respect d&#39;un panneau d&#39;obligation constitue une infraction au Code de la route, passible d&#39;une amende et d&#39;un retrait de points sur le permis de conduire.</p>
+      </div>
+
+      <div class="key-points">
+        <h4>Points clés à retenir</h4>
+        <ul style="list-style:none">
+          <li>Forme circulaire avec fond bleu et pictogramme blanc</li>
+          <li>Imposent une action specifique au conducteur</li>
+          <li>Les bandes diagonales bleues/blanches = fin d&#39;obligation</li>
+          <li>Non-respect = infraction au Code de la route</li>
+          <li>Courants aux carrefours et ronds-points</li>
+        </ul>
+      </div>
+      <div class="tip-box"><strong>💡 Conseil :</strong> Le bleu est la couleur de l&#39;obligation. Quand vous voyez un cercle bleu, vous devez executer l&#39;action indiquee. Si vous voyez les memes couleurs en bandes diagonales, c&#39;est la fin de l&#39;obligation.</div>
+    </div>
+
+    <div class="lesson-section">
+      <div class="lesson-section-title">📖 Les Panneaux d&#39;Interdiction</div>
+      <div class="lesson-section-content">
+        <p>Les panneaux d&#39;interdiction sont de forme circulaire avec un fond blanc, un bord rouge epais et un pictogramme noir (ou une barre diagonale rouge). Ils indiquent ce qui est strictement interdit.</p><p>Les interdictions les plus frequentes incluent : le sens interdit (barre diagonale rouge sur fond blanc), l&#39;interdiction de depasser, la limitation de vitesse (chiffre dans un cercle rouge), l&#39;interdiction de stationner, l&#39;interdiction de s&#39;arreter, et l&#39;interdiction d&#39;acceder a certains vehicules.</p><p>Un panneau rond avec un bord rouge et un fond blanc sans pictogramme signifie la fin de toute interdiction precedente. Ce panneau est souvent place apres une zone de limitation de vitesse pour signaler le retour a la vitesse normale.</p><p>Le non-respect d&#39;un panneau d&#39;interdiction est une infraction grave qui peut entrainer une amende forfaitaire, un retrait de points, voire la suspension du permis de conduire en cas de recurrence.</p>
+      </div>
+
+      <div class="key-points">
+        <h4>Points clés à retenir</h4>
+        <ul style="list-style:none">
+          <li>Forme circulaire avec bord rouge et fond blanc</li>
+          <li>Pictogramme noir ou barre diagonale rouge</li>
+          <li>Interdictions de stationner, s&#39;arreter, depasser, etc.</li>
+          <li>Cercle rouge avec chiffre = limitation de vitesse</li>
+          <li>Cercle rouge/blanc sans pictogramme = fin d&#39;interdiction</li>
+        </ul>
+      </div>
+      <div class="tip-box"><strong>💡 Conseil :</strong> Le rouge sur un cercle blanc est toujours une interdiction. Plus le cercle est « ferme » (bord rouge epais, barre diagonale), plus l&#39;interdiction est absolue. Le panneau de fin de toute interdiction est le seul panneau d&#39;interdiction qui « ouvre » la route.</div>
+    </div>
+  </div>
+
+  <div id="lesson-priorites" class="card" style="margin-bottom:24px">
+    <div class="lesson-header">
+      <div class="lesson-icon" style="background:#FFCC0015;border:1px solid #FFCC0030">⚡</div>
+      <div class="lesson-meta">
+        <div class="lesson-title">Leçon 2 — Les Regles de Priorite</div>
+        <div class="lesson-desc">Maitriser les regles de priorite aux intersections, pour les pietons et les vehicules d&#39;urgence.</div>
+        <div class="lesson-time">⏱ 20 min de lecture</div>
+      </div>
+    </div>
+
+    <div class="lesson-section">
+      <div class="lesson-section-title">📖 Priorite aux Intersections</div>
+      <div class="lesson-section-content">
+        <p>La regle de priorite de droite est le principe fondamental du Code de la route francais. En l&#39;absence de signalisation particuliere, tout conducteur doit laisser passer le vehicule qui arrive sur sa droite.</p><p>Cependant, cette regle connait des exceptions importantes. Un panneau STOP impose l&#39;arret complet avant de s&#39;engager. Un panneau CEDER LE PASSAGE (triangle pointe vers le bas) oblige a ralentir et a laisser passer les vehicules de la route prioritaire.</p><p>Les routes a grande circulation, signalees par un panneau rectangulaire bleu ou un panneau de danger avec un panneau d&#39;indication complementaire, sont toujours prioritaires aux intersections non signalisees.</p><p>Dans un carrefour a sens giratoire (rond-point), les vehicules circulant sur l&#39;anneau sont prioritaires. Le conducteur qui s&#39;engage doit ceder le passage. Attention : dans les anciens ronds-points « a l&#39;anglaise », c&#39;est la priorite a droite qui s&#39;applique a l&#39;interieur de l&#39;anneau.</p>
+      </div>
+
+      <div class="key-points">
+        <h4>Points clés à retenir</h4>
+        <ul style="list-style:none">
+          <li>Priorite a droite est le principe de base</li>
+          <li>STOP = arret complet obligatoire</li>
+          <li>CEDER LE PASSAGE = ralentir et laisser passer</li>
+          <li>Routes a grande circulation sont toujours prioritaires</li>
+          <li>Rond-points : priorite aux vehicules dans l&#39;anneau</li>
+        </ul>
+      </div>
+      <div class="tip-box"><strong>💡 Conseil :</strong> L&#39;astuce pour retenir les exceptions a la priorite a droite : « Priorite a droite sauf si un panneau me dit le contraire ou si je suis dans un rond-point. »</div>
+    </div>
+
+    <div class="lesson-section">
+      <div class="lesson-section-title">📖 Priorite aux Pietons et Vehicules d&#39;Urgence</div>
+      <div class="lesson-section-content">
+        <p>Les pietons beneficient d&#39;une protection renforcee dans le Code de la route. A tout passage cloute, meme non signale, le conducteur doit laisser passer le pieton qui s&#39;y engage ou qui y est deja engage.</p><p>Lors d&#39;un virage pour tourner a droite ou a gauche, le conducteur doit ceder le passage aux pietons traversant la rue dans laquelle il s&#39;engage. Cette regle est souvent oubliee aux examens et aux controle routiers.</p><p>Les vehicules d&#39;urgence (police, pompiers, SAMU) munis de gyrophares et/ou de sirenes ont la priorite absolue lorsqu&#39;ils sont en intervention. Le conducteur doit se ranger sur le cote droit de la chaussee et s&#39;arreter si necessaire pour les laisser passer.</p><p>Les bus de ville, quant a eux, ont la priorite pour quitter leur arret lorsque le conducteur a mis son clignotant gauche. Cependant, le bus doit signaler son intention suffisamment a l&#39;avance.</p>
+      </div>
+
+      <div class="key-points">
+        <h4>Points clés à retenir</h4>
+        <ul style="list-style:none">
+          <li>Pietons prioritaires aux passages cloutes</li>
+          <li>Priorite aux pietons lors des virages</li>
+          <li>Vehicules d&#39;urgence = priorite absolue en intervention</li>
+          <li>Se ranger a droite pour laisser passer les urgences</li>
+          <li>Bus ont la priorite pour quitter leur arret</li>
+        </ul>
+      </div>
+      <div class="tip-box"><strong>💡 Conseil :</strong> Aux examens du code de la route, les questions sur la priorite aux pietons lors des virages sont piegeuses. Retenez : chaque fois que vous tournez, un pieton peut traverser — vous devez le laisser passer.</div>
+    </div>
+  </div>
+
+  <div id="lesson-intersections" class="card" style="margin-bottom:24px">
+    <div class="lesson-header">
+      <div class="lesson-icon" style="background:#0053A015;border:1px solid #0053A030">🔀</div>
+      <div class="lesson-meta">
+        <div class="lesson-title">Leçon 3 — Les Intersections et Carrefours</div>
+        <div class="lesson-desc">Apprendre a negocier les differents types d&#39;intersections en toute securite.</div>
+        <div class="lesson-time">⏱ 18 min de lecture</div>
+      </div>
+    </div>
+
+    <div class="lesson-section">
+      <div class="lesson-section-title">📖 Types d&#39;Intersections</div>
+      <div class="lesson-section-content">
+        <p>Il existe plusieurs types d&#39;intersections sur la route : les carrefours en T, les carrefours en croix (ou en X), les carrefours en Y, et les carrefours a plus de quatre branches. Chacun necessite une approche differente de la part du conducteur.</p><p>Les carrefours en T sont les plus simples : une route se termine sur une autre. Le conducteur de la route qui s&#39;arrete doit ceder le passage aux vehicules sur la route principale.</p><p>Les carrefours a sens giratoire (ronds-points) sont de plus en plus courants. Ils permettent de fluidifier la circulation et de reduire les risques d&#39;accidents frontaux. La regle y est simple : on cede le passage aux vehicules deja engages dans le rond-point.</p><p>Les carrefours avec feux tricolores necessitent une attention particuliere : le vert autorise le passage, l&#39;orange impose l&#39;arret si on peut le faire en toute securite, le rouge impose l&#39;arret complet. Un feu orange clignotant impose la prudence, un feu rouge clignotant impose l&#39;arret.</p>
+      </div>
+
+      <div class="key-points">
+        <h4>Points clés à retenir</h4>
+        <ul style="list-style:none">
+          <li>Carrefours en T, en X, en Y et multi-branches</li>
+          <li>Ronds-points = priorite aux vehicules dans l&#39;anneau</li>
+          <li>Feu vert = passage, orange = arret si possible, rouge = arret</li>
+          <li>Orange clignotant = prudence, rouge clignotant = arret</li>
+          <li>Toujours adapter sa vitesse a l&#39;approche d&#39;une intersection</li>
+        </ul>
+      </div>
+      <div class="tip-box"><strong>💡 Conseil :</strong> A l&#39;approche de toute intersection, adoptez le reflexe « ralentir, observer, communiquer ». Meme si vous etes prioritaire, verifiez que les autres conducteurs respectent bien leur obligation.</div>
+    </div>
+
+    <div class="lesson-section">
+      <div class="lesson-section-title">📖 Manoeuvres aux Intersections</div>
+      <div class="lesson-section-content">
+        <p>Le franchissement d&#39;une intersection necessite plusieurs etapes successives que le conducteur doit maitriser.</p><p>D&#39;abord, l&#39;approche : ralentissez progressivement en utilisant le frein moteur. Observez la signalisation (panneaux, feux, marquage au sol). Identifiez les autres usagers et leurs intentions.</p><p>Ensuite, le placement : si vous tournez a gauche, positionnez-vous dans la voie de gauche (ou au centre de la route si une seule voie). Si vous tournez a droite, restez a droite. Mettez votre clignotant suffisamment tôt (environ 150 metres avant en agglomeration, 300 metres hors agglomeration).</p><p>Puis, l&#39;engagement : verifiez une derniere fois que la voie est libre. Aux carrefours sans feux, regardez a gauche puis a droite (et a nouveau a gauche). Engagez-vous de maniere fluide et decisive.</p><p>Enfin, le degagement : une fois engage, ne vous arretez pas au milieu de l&#39;intersection. Accelerer progressivement pour degager rapidement le carrefour. Regardez dans vos retroviseurs pour verifier que personne ne vous a suivi.</p>
+      </div>
+
+      <div class="key-points">
+        <h4>Points clés à retenir</h4>
+        <ul style="list-style:none">
+          <li>Approche : ralentir, observer, identifier la signalisation</li>
+          <li>Placement : voie adaptee a la direction souhaitee</li>
+          <li>Clignotant : mettre suffisamment tot</li>
+          <li>Engagement : verifier la voie libre, etre decisif</li>
+          <li>Degagement : ne pas s&#39;arreter au milieu, accelerer</li>
+        </ul>
+      </div>
+      <div class="tip-box"><strong>💡 Conseil :</strong> La regle d&#39;or aux intersections : « Toujours verifier deux fois. » Meme si vous avez la priorite, un autre conducteur peut ne pas l&#39;avoir vue ou respectee. La prudence est votre meilleure protection.</div>
+    </div>
+  </div>
+
+  <div id="lesson-stationnement" class="card" style="margin-bottom:24px">
+    <div class="lesson-header">
+      <div class="lesson-icon" style="background:#9C27B015;border:1px solid #9C27B030">🅿️</div>
+      <div class="lesson-meta">
+        <div class="lesson-title">Leçon 4 — Le Stationnement</div>
+        <div class="lesson-desc">Connaitre les regles de stationnement, les zones autorisees et interdites, et les distances legales.</div>
+        <div class="lesson-time">⏱ 12 min de lecture</div>
+      </div>
+    </div>
+
+    <div class="lesson-section">
+      <div class="lesson-section-title">📖 Regles Generales du Stationnement</div>
+      <div class="lesson-section-content">
+        <p>Le stationnement est l&#39;immobilisation du vehicule lorsque le conducteur ne se trouve pas a bord ou se trouve a bord sans l&#39;intention de partir immediatement. Il ne doit jamais gener la circulation ni mettre en danger les autres usagers.</p><p>Il est interdit de stationner : a moins de 5 metres d&#39;un passage pieton, a moins de 5 metres d&#39;une intersection (sauf si le stationnement est autorise par un panneau), sur les trottoirs, sur les pistes cyclables, devant les entrees de garage, devant les bouches d&#39;incendie, sur les emplacements reserves aux personnes a mobilite reduite, et dans les virages.</p><p>Le stationnement en double file est interdit sauf si le vehicule stationne est en stationnement regulier et que vous ne faites qu&#39;y deposer ou enlever un passager (arret). La duree de cet arret doit etre breve et le vehicule ne doit pas gener la circulation.</p><p>En ville, respectez toujours les marques au sol : les lignes blanches discontinues autorisent le stationnement, les lignes jaunes l&#39;interdisent, les lignes bleues le reservent a certaines categories d&#39;usagers.</p>
+      </div>
+
+      <div class="key-points">
+        <h4>Points clés à retenir</h4>
+        <ul style="list-style:none">
+          <li>Interdit a moins de 5m d&#39;un passage pieton ou intersection</li>
+          <li>Interdit sur trottoirs, pistes cyclables, bouches d&#39;incendie</li>
+          <li>Lignes jaunes = interdit, lignes bleues = reserve</li>
+          <li>Double file interdit (sauf arret bref)</li>
+          <li>Ne jamais generer la circulation ni la visibilite</li>
+        </ul>
+      </div>
+      <div class="tip-box"><strong>💡 Conseil :</strong> Pour retenir les distances legales : 5 metres est la distance minimum a respecter autour des passages pietons et des intersections. C&#39;est environ la longueur d&#39;un vehicule.</div>
+    </div>
+
+    <div class="lesson-section">
+      <div class="lesson-section-title">📖 Types de Stationnement</div>
+      <div class="lesson-section-content">
+        <p>Il existe plusieurs types de stationnement, chacun soumis a des regles specifiques.</p><p>Le stationnement en bataille (perpendiculaire au trottoir) est le plus courant en ville. Il est souvent delimite par des marquages au sol. Le stationnement en epingle (a 45 degres) et le stationnement en ligne (parallele au trottoir) sont egalement frequents.</p><p>Le stationnement en crémaillere est un stationnement alterne d&#39;un cote et de l&#39;autre de la rue, suivant les jours pairs et impairs ou les semaines. Un panneau d&#39;indication precise les regles en vigueur.</p><p>Les zones a trafic limite (ZTL) et les zones a faibles emissions (ZFE) restreignent l&#39;acces a certains vehicules. Le non-respect de ces zones peut entrainer une amende et la mise en fourriere du vehicule.</p><p>Le stationnement sur les autoroutes est strictement reglemente : seules les aires de repos et de service sont autorisees pour le stationnement. S&#39;arreter sur la bande d&#39;arret d&#39;urgence est reserve aux situations d&#39;urgence.</p>
+      </div>
+
+      <div class="key-points">
+        <h4>Points clés à retenir</h4>
+        <ul style="list-style:none">
+          <li>En bataille, en epingle, ou en ligne</li>
+          <li>Stationnement alterne (cremaillere) suivant jours/semaines</li>
+          <li>ZTL et ZFE = restrictions d&#39;acces</li>
+          <li>Autoroute : aires de repos et de service uniquement</li>
+          <li>Bande d&#39;arret d&#39;urgence = situations d&#39;urgence seulement</li>
+        </ul>
+      </div>
+      <div class="tip-box"><strong>💡 Conseil :</strong> En cas de doute sur l&#39;autorisation de stationner, cherchez un panneau. L&#39;absence de signalisation ne signifie pas necessairement que le stationnement est autorise — certaines regles s&#39;appliquent meme sans panneau.</div>
+    </div>
+  </div>
+
+  <div id="lesson-vitesses-distances" class="card" style="margin-bottom:24px">
+    <div class="lesson-header">
+      <div class="lesson-icon" style="background:#00E67615;border:1px solid #00E67630">🏎️</div>
+      <div class="lesson-meta">
+        <div class="lesson-title">Leçon 5 — Vitesses et Distances de Securite</div>
+        <div class="lesson-desc">Connaitre les limitations de vitesse et calculer les distances d&#39;arret et de securite.</div>
+        <div class="lesson-time">⏱ 22 min de lecture</div>
+      </div>
+    </div>
+
+    <div class="lesson-section">
+      <div class="lesson-section-title">📖 Limitations de Vitesse</div>
+      <div class="lesson-section-content">
+        <p>Les limitations de vitesse en France varient selon le type de route, les conditions meteorologiques et l&#39;experience du conducteur.</p><p>En conditions normales : en agglomeration, la vitesse est limitee a 50 km/h. Hors agglomeration, sur route a deux chaussées separees, la limite est de 110 km/h. Sur autoroute, la limite est de 130 km/h. Sur route a une seule chaussée sans separateur central, la limite est de 80 km/h.</p><p>Par temps de pluie ou autres precipitations, les vitesses maximales sont reduites : 80 km/h en agglomeration (sauf signalisation contraire), 80 km/h sur route a deux chaussées, 110 km/h sur autoroute.</p><p>Pour les jeunes conducteurs (permis probatoire), les limitations sont encore plus basses : 80 km/h hors agglomeration et 110 km/h sur autoroute, quelle que soit la meteo.</p><p>Le depassement de la limitation de vitesse, meme leger, est une infraction sanctionnee par une amende et un retrait de points. Au-dela de 50 km/h au-dessus de la limite, le delit de mise en danger de la vie d&#39;autrui peut etre retenu.</p>
+      </div>
+
+      <div class="key-points">
+        <h4>Points clés à retenir</h4>
+        <ul style="list-style:none">
+          <li>Agglomeration : 50 km/h</li>
+          <li>Route double chaussee : 110 km/h (80 km/h pluie)</li>
+          <li>Autoroute : 130 km/h (110 km/h pluie)</li>
+          <li>Route simple : 80 km/h</li>
+          <li>Permis probatoire : 80 km/h hors agglo, 110 km/h autoroute</li>
+        </ul>
+      </div>
+      <div class="tip-box"><strong>💡 Conseil :</strong> Mémorisez les vitesses en conditions normales, puis soustrayez pour la pluie : 130 → 110, 110 → 80, 80 → 80. C&#39;est la methode la plus simple pour retenir les reductions.</div>
+    </div>
+
+    <div class="lesson-section">
+      <div class="lesson-section-title">📖 Distances d&#39;Arret et de Securite</div>
+      <div class="lesson-section-content">
+        <p>La distance d&#39;arret est la somme de la distance de reaction et de la distance de freinage. C&#39;est la distance totale parcourue entre le moment ou le conducteur percoit un obstacle et le moment ou le vehicule est completement arrete.</p><p>La distance de reaction est la distance parcourue pendant le temps de reaction du conducteur (environ 1 seconde). A 50 km/h, elle est d&#39;environ 14 metres. A 90 km/h, elle est d&#39;environ 25 metres. A 130 km/h, elle est d&#39;environ 36 metres. Ces distances augmentent si le conducteur est fatigue, sous l&#39;emprise de l&#39;alcool ou distrait (telephone).</p><p>La distance de freinage depend de la vitesse, de l&#39;etat de la route (seche ou mouillee), de l&#39;etat des pneus et du vehicule. Elle augmente avec le carre de la vitesse : si on double la vitesse, la distance de freinage est multipliee par 4.</p><p>Sur route mouillee, la distance de freinage est multipliee par 2. La distance totale d&#39;arret est donc considerablement allongee. C&#39;est pourquoi les limitations de vitesse sont reduites par temps de pluie.</p><p>La distance de securite est la distance minimale a maintenir avec le vehicule qui vous precede. La regle des « deux secondes » est un bon reperes : laissez au moins deux secondes entre votre vehicule et celui qui vous precede. Sur autoroute, la distance correspondante est d&#39;au moins 73 metres a 130 km/h, soit environ deux bandes de rive.</p>
+      </div>
+
+      <div class="key-points">
+        <h4>Points clés à retenir</h4>
+        <ul style="list-style:none">
+          <li>Distance d&#39;arret = distance de reaction + distance de freinage</li>
+          <li>Temps de reaction ≈ 1 seconde (plus si fatigue/alcool/tel)</li>
+          <li>Distance de freinage x 4 si vitesse x 2</li>
+          <li>Route mouillee = freinage x 2</li>
+          <li>Distance de securite = 2 secondes minimum</li>
+        </ul>
+      </div>
+      <div class="tip-box"><strong>💡 Conseil :</strong> La formule magique pour la distance d&#39;arret sur route seche : a 50 km/h ≈ 25m, a 90 km/h ≈ 70m, a 130 km/h ≈ 130m. Sur route mouillee, ajoutez la moitie. Retenez : la distance d&#39;arret en metres est approximativement egale a la dizaine de la vitesse multipliee par elle-meme divisee par 10.</div>
+    </div>
+  </div>
+
+  <div id="lesson-vehicule-equipements" class="card" style="margin-bottom:24px">
+    <div class="lesson-header">
+      <div class="lesson-icon" style="background:#FF980015;border:1px solid #FF980030">🔧</div>
+      <div class="lesson-meta">
+        <div class="lesson-title">Leçon 6 — Le Vehicule et ses Equipements</div>
+        <div class="lesson-desc">Connaitre les equipements obligatoires du vehicule et les verifications avant depart.</div>
+        <div class="lesson-time">⏱ 16 min de lecture</div>
+      </div>
+    </div>
+
+    <div class="lesson-section">
+      <div class="lesson-section-title">📖 Equipements Obligatoires</div>
+      <div class="lesson-section-content">
+        <p>Tout vehicule automobile doit etre equipe de plusieurs dispositifs obligatoires pour circuler legallement sur la voie publique.</p><p>Les equipements de securite passive comprennent : les ceintures de securite pour chaque place assise, les appuis-tetes, les airbags (pour les vehicules neufs), les vitres teintees avec un taux de transparence minimum, et les retroviseurs (interieur et exterieurs).</p><p>Les equipements d&#39;eclairage et de signalisation incluent : les feux de croisement, les feux de route, les feux de position (avant et arriere), les feux de stop, les feux de brouillard (avant et arriere), les clignotants, le eclairage de la plaque d&#39;immatriculation, et les catadioptres (reflecteurs).</p><p>Les equipements de securite active comprennent : le systeme de freinage (freins principal et de stationnement), la direction assistee, les pneus avec une profondeur de sculpture minimum de 1,6 mm, et le dispositif de retrecissement du champ visuel (pare-brise en bon etat).</p><p>Le triangle de pre-signalisation, le gilet de haute visibilite, l&#39;extincteur et la trousse de premiers secours sont egalement obligatoires dans le vehicule.</p>
+      </div>
+
+      <div class="key-points">
+        <h4>Points clés à retenir</h4>
+        <ul style="list-style:none">
+          <li>Ceintures de securite et appuis-tetes obligatoires</li>
+          <li>Feux : croisement, route, position, stop, brouillard, clignotants</li>
+          <li>Pneus : sculpture minimum 1,6 mm</li>
+          <li>Triangle de pre-signalisation + gilet haute visibilite</li>
+          <li>Extincteur et trousse de premiers secours recommandes</li>
+        </ul>
+      </div>
+      <div class="tip-box"><strong>💡 Conseil :</strong> Avant chaque long trajet, verifiez visuellement vos pneus (pression et usure), vos feux, et assurez-vous d&#39;avoir le triangle et le gilet dans le vehicule. Cette verifcation prend 2 minutes et peut sauver des vies.</div>
+    </div>
+
+    <div class="lesson-section">
+      <div class="lesson-section-title">📖 Verifications avant Depart</div>
+      <div class="lesson-section-content">
+        <p>Avant chaque depart, le conducteur doit effectuer un certain nombre de verifications pour garantir sa securite et celle des autres usagers de la route.</p><p>A l&#39;exterieur du vehicule : verifiez l&#39;etat general des pneus (usure, pression, dommages), l&#39;etat des vitres et des retroviseurs (proprete, fissures), le fonctionnement des feux (allumez-les et verifiez), l&#39;absence de fuites sous le vehicule, et la fixite de la plaque d&#39;immatriculation.</p><p>A l&#39;interieur du vehicule : reglez le siege et le volant pour une position de conduite optimale (bras legerement flechis sur le volant), ajustez les retroviseurs interieur et exterieurs, attachez votre ceinture de securite et verifiez que tous les passagers ont fait de meme, verifiez le niveau de carburant.</p><p>Le tableau de bord doit etre consulte au demarrage : aucun voyant d&#39;alerte ne doit rester allume apres le demarrage du moteur. Les voyants d&#39;alerte importants incluent : la batterie, la pression d&#39;huile, la temperature du moteur, le frein a main, et l&#39;ABS.</p><p>Le controle technique doit etre effectue tous les 4 ans pour un vehicule neuf, puis tous les 2 ans. Un vehicule dont le controle technique est expire ne peut pas circuler legallement.</p>
+      </div>
+
+      <div class="key-points">
+        <h4>Points clés à retenir</h4>
+        <ul style="list-style:none">
+          <li>Pneus : usure, pression, dommages visuels</li>
+          <li>Feux : fonctionnement de tous les eclairages</li>
+          <li>Position de conduite : siege, volant, retroviseurs</li>
+          <li>Tableau de bord : aucun voyant d&#39;alerte apres demarrage</li>
+          <li>Controle technique : tous les 4 ans puis tous les 2 ans</li>
+        </ul>
+      </div>
+      <div class="tip-box"><strong>💡 Conseil :</strong> Adoptez la routine « TOUR » avant chaque depart : T (tableau de bord - pas de voyant rouge), O (oui, la ceinture est attachee), U (usure des pneus verifiee), R (retroviseurs regles). C&#39;est rapide et efficace.</div>
+    </div>
+  </div>
+
+  <div id="lesson-conditions-speciales" class="card" style="margin-bottom:24px">
+    <div class="lesson-header">
+      <div class="lesson-icon" style="background:#00BCD415;border:1px solid #00BCD430">🌧️</div>
+      <div class="lesson-meta">
+        <div class="lesson-title">Leçon 7 — Conduite en Conditions Speciales</div>
+        <div class="lesson-desc">Adapter sa conduite aux conditions meteorologiques, de nuit et dans les zones particulieres.</div>
+        <div class="lesson-time">⏱ 20 min de lecture</div>
+      </div>
+    </div>
+
+    <div class="lesson-section">
+      <div class="lesson-section-title">📖 Conduite par Mauvais Temps</div>
+      <div class="lesson-section-content">
+        <p>La conduite par mauvais temps (pluie, neige, brouillard, verglas) necessite une adaptation importante du comportement du conducteur.</p><p>Par temps de pluie, la visibilite est reduite et l&#39;adherence de la route diminue. Les distances de freinage sont multipliees par 2. Le conducteur doit reduire sa vitesse, augmenter la distance de securite, allumer les feux de croisement, et eviter les manoeuvres brusques. L&#39;aquaplanage peut survenir a partir de 80 km/h sur une route mouillee : le vehicule perd le contact avec la route et glisse sur un film d&#39;eau.</p><p>Par temps de neige, les routes peuvent etre enneigees ou verglacees. Les pneus neige sont recommandes voire obligatoires dans certaines regions. La chaine neige est obligatoire si un panneau le signale. La conduite doit etre extremement douce, sans acceleration ni freinage brusques.</p><p>Le brouillard est l&#39;un des phenomènes meteorologiques les plus dangereux. Lorsque la visibilite descend en dessous de 50 metres, la vitesse est limitee a 50 km/h hors agglomeration. Les feux de brouillard avant et arriere doivent etre allumes. Le conducteur doit adapter sa vitesse a la portee de ses feux.</p><p>Le verglas est particulierement trompeur car il est invisible. Il se forme generalement la nuit et tôt le matin, sur les ponts et dans les zones ombragees. La temperature approchant 0°C doit alerter le conducteur.</p>
+      </div>
+
+      <div class="key-points">
+        <h4>Points clés à retenir</h4>
+        <ul style="list-style:none">
+          <li>Pluie : distances de freinage x 2, feux de croisement</li>
+          <li>Neige : pneus neige/chaines si obligatoire, conduite douce</li>
+          <li>Brouillard : 50 km/h si visibilite &lt; 50m, feux de brouillard</li>
+          <li>Verglas : invisible, danger la nuit et tôt le matin</li>
+          <li>Adapter la vitesse a la portee des feux</li>
+        </ul>
+      </div>
+      <div class="tip-box"><strong>💡 Conseil :</strong> En cas de brouillard dense, ne suivez jamais les feux arrieres du vehicule devant vous : il peut etre trop pres ou sortir de la route. Utilisez les reperes latéraux (ligne blanche, bord de chaussee) pour vous guider.</div>
+    </div>
+
+    <div class="lesson-section">
+      <div class="lesson-section-title">📖 Conduite de Nuit et Zones Particulieres</div>
+      <div class="lesson-section-content">
+        <p>La conduite de nuit presente des defis specifiques : visibilite reduite, eblouissement, fatigue accrue et comportement imprevisible des autres usagers.</p><p>La nuit, le champ de vision du conducteur est considerablement reduit. Les feux de croisement eclairent environ 30 metres devant le vehicule, contre plusieurs centaines de metres de jour. La vitesse doit etre adaptee en consequence : le conducteur doit pouvoir s&#39;arreter dans la distance eclairee par ses feux.</p><p>L&#39;eblouissement est un risque majeur la nuit. Pour eviter d&#39;eblouir les autres conducteurs, utilisez vos feux de croisement en presence d&#39;un autre vehicule. Si vous etes ebloui, ralentissez sans vous arreter brusquement, fixez le bord droit de la chaussee et ne regardez pas les feux de l&#39;autre vehicule.</p><p>La fatigue est amplifiee la nuit. Les accidents de la route sont proportionnellement plus frequents entre 22h et 6h. Prenez des pauses regulieres (toutes les 2 heures), ne conduisez pas si vous ressentez des signes de somnolence (baillements, paupieres lourdes, difficulte a concentrer).</p><p>Dans les zones urbaines denses, la vigilance doit etre maximale : pietons, cyclistes, enfants et vehicules stationnes peuvent surgir a tout moment. En zone residentielle, la vitesse est limitee a 20 ou 30 km/h selon la signalisation.</p><p>Dans les tunnels, allumez toujours vos feux de croisement. Respectez la distance de securite (100 metres minimum entre vehicules). En cas de panne, allumez vos feux de detresse et gagnez l&#39;aire d&#39;arret d&#39;urgence la plus proche.</p>
+      </div>
+
+      <div class="key-points">
+        <h4>Points clés à retenir</h4>
+        <ul style="list-style:none">
+          <li>Nuit : champ de vision reduit, adapter la vitesse</li>
+          <li>Eblouissement : feux de croisement en presence d&#39;autres vehicules</li>
+          <li>Fatigue accrue la nuit, pauses toutes les 2h</li>
+          <li>Zones residentielles : 20-30 km/h selon signalisation</li>
+          <li>Tunnels : feux allumes, distance 100m minimum</li>
+        </ul>
+      </div>
+      <div class="tip-box"><strong>💡 Conseil :</strong> La regle d&#39;or de la conduite de nuit : « Je roule a une vitesse qui me permet de m&#39;arreter dans la zone eclairee par mes feux. » Si un obstacle apparait dans vos feux et que vous ne pouvez pas vous arreter, vous rouliez trop vite.</div>
+    </div>
+  </div>
+
+  <div id="lesson-premiers-secours" class="card" style="margin-bottom:24px">
+    <div class="lesson-header">
+      <div class="lesson-icon" style="background:#E91E6315;border:1px solid #E91E6330">🚑</div>
+      <div class="lesson-meta">
+        <div class="lesson-title">Leçon 8 — Premiers Secours et Securite Routiere</div>
+        <div class="lesson-desc">Savoir reagir en cas d&#39;accident : proteger, alerter, secourir. Les gestes qui sauvent.</div>
+        <div class="lesson-time">⏱ 15 min de lecture</div>
+      </div>
+    </div>
+
+    <div class="lesson-section">
+      <div class="lesson-section-title">📖 Proteger et Alerter</div>
+      <div class="lesson-section-content">
+        <p>En cas d&#39;accident de la route, la premiere regle est la sequence « PAS » : Proteger, Alerter, Secourir. Cette sequence doit etre executee dans cet ordre precis.</p><p>PROTEGER : avant toute chose, assurez votre propre securite et celle des autres. Allumez vos feux de detresse (warnings). Garez-vous de maniere a ne pas aggraver la situation. Placez votre triangle de pre-signalisation a au moins 30 metres avant le lieu de l&#39;accident (ou 200 metres sur autoroute). Portez votre gilet de haute visibilite. Demandez aux autres usagers de s&#39;eloigner.</p><p>ALERTER : une fois la scene securisee, appelez les secours. En Europe, composez le 112 (numero d&#39;urgence europeen). En France, vous pouvez aussi appeler le 15 (SAMU), le 17 (police) ou le 18 (pompiers). Indiquez precisement : le lieu de l&#39;accident, le nombre de victimes, l&#39;etat apparent des victimes (conscientes, qui respirent, qui saignent), et les risques eventuels (incendie, produits chimiques).</p><p>Ne deplacez jamais un blesse, sauf en cas de danger imminent (incendie, explosion, trafic). Si vous devez deplacer un blesse, tirez-le par les pieds ou les epaules, en gardant son axe tete-cou-tronc aligne.</p>
+      </div>
+
+      <div class="key-points">
+        <h4>Points clés à retenir</h4>
+        <ul style="list-style:none">
+          <li>Sequence PAS : Proteger, Alerter, Secourir</li>
+          <li>Proteger : warnings, triangle 30m (200m autoroute), gilet</li>
+          <li>Alerter : 112 (europeen), 15 (SAMU), 17 (police), 18 (pompiers)</li>
+          <li>Donner le lieu, le nombre de victimes, leur etat</li>
+          <li>Ne jamais deplacer un blesse (sauf danger imminent)</li>
+        </ul>
+      </div>
+      <div class="tip-box"><strong>💡 Conseil :</strong> Le numero 112 fonctionne partout en Europe et est joignable meme sans credit ou SIM. Il est accessible dans toutes les langues. En cas de doute, composez toujours le 112.</div>
+    </div>
+
+    <div class="lesson-section">
+      <div class="lesson-section-title">📖 Secourir : les Gestes Essentiels</div>
+      <div class="lesson-section-content">
+        <p>Apres avoir protege et alerte, vous pouvez passer a l&#39;etape SECOURIR. Les gestes de premiers secours peuvent sauver des vies en attendant l&#39;arrivee des secours.</p><p>Verifier la conscience : parlez a la victime et demandez-lui si elle va bien. Si elle ne repond pas, pincez doucement le dessus de son oreille. Si elle ne reagit pas, elle est inconsciente.</p><p>Verifier la respiration : si la victime est inconsciente, basculez doucement sa tete en arriere et soulevez son menton pour liberer les voies aeriennes. Regardez, ecoutez et sentez sa respiration pendant 10 secondes maximum.</p><p>Si la victime respire : placez-la en Position Laterale de Securite (PLS). Plier le bras le plus proche de vous a angle droit, placer l&#39;autre main contre son oreille, plier le genou le plus loin, tirer sur le genou pour faire rouler la victime vers vous. Desserrez ses vetements si necessaire. Couvrez-la pour la rechauffer. Surveillez sa respiration en permanence.</p><p>Si la victime ne respire pas ou respire anormalement (gasping) : commencez immediatement la reanimation cardio-pulmonaire (RCP). 30 compressions thoraciques au milieu de la poitrine, puis 2 insufflations. Continuez sans interruption jusqu&#39;a l&#39;arrivee des secours.</p><p>En cas d&#39;hemorragie externe : comprimez directement la plaie avec un linge propre. Maintenez la pression fermement. Si le saignement ne s&#39;arrete pas, ne relachez surtout pas la pression, attendez les secours.</p><p>En cas de brulure : faites couler de l&#39;eau tiede sur la brulure pendant au moins 15 minutes. Ne mettez jamais de glace, de beurre ou de pommade. Ne percez pas les cloques. Couvrez la brulure avec un linge propre.</p>
+      </div>
+
+      <div class="key-points">
+        <h4>Points clés à retenir</h4>
+        <ul style="list-style:none">
+          <li>Verifier conscience (parole + pincement oreille)</li>
+          <li>Verifier respiration (regarder, ecouter, sentir, 10s max)</li>
+          <li>Victime respire = Position Laterale de Securite (PLS)</li>
+          <li>Victime ne respire pas = RCP : 30 compressions / 2 insufflations</li>
+          <li>Hemorragie = compression directe, ne pas relacher</li>
+        </ul>
+      </div>
+      <div class="tip-box"><strong>💡 Conseil :</strong> La formation aux premiers secours (PSC1) est vivement recommandee pour tous les conducteurs. Elle dure environ 7 heures et est souvent proposee gratuitement par les pompiers ou la Croix-Rouge. Elle peut vous permettre de sauver une vie.</div>
+    </div>
+  </div>
+</div>
+
+<div id="quiz" class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(0,83,160,0.1)">📝</div>
+    <div>
+      <div class="section-title">Quiz Complet — 40 Questions</div>
+      <div class="section-desc">Toutes les questions avec réponses, explications détaillées et corrections</div>
+    </div>
+    <div class="section-badge" style="background:rgba(0,83,160,0.1);color:var(--blue)">40 questions</div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 1 / 40</div>
+    <div class="quiz-category" style="background:#FFCC0015;color:#FFCC00;border:1px solid #FFCC0030">Priorités de passage</div>
+    <div class="quiz-question">Vous approchez de cette intersection. Qui a la priorité ?</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--red);font-weight:600"></span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/0bff1542359a.png" alt="Question 1" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">A</div>
+        <div>Le véhicule venant de votre droite <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">B</div>
+        <div>Vous, car vous êtes sur la route principale</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">C</div>
+        <div>Le piéton qui traverse</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">D</div>
+        <div>Personne, c&#39;est un carrefour à sens giratoire</div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> Dans cette situation, vous devez céder le passage au véhicule venant de droite. Absence de signalisation prioritaire (panneau cédez-le-passage ou stop), la règle de priorité à droite s&#39;applique. Ralentissez et vérifiez avant de vous engager.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 2 / 40</div>
+    <div class="quiz-category" style="background:#FF174415;color:#FF1744;border:1px solid #FF174430">Feux tricolores</div>
+    <div class="quiz-question">Le feu passe au orange fixe. Que devez-vous faire ?</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--red);font-weight:600"></span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/c885d71d1d95.jpeg" alt="Question 2" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option">
+        <div class="quiz-option-letter">A</div>
+        <div>Accélérer pour passer avant le rouge</div>
+      </div>
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">B</div>
+        <div>Freiner et vous arrêter si possible en sécurité <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">C</div>
+        <div>Continuer à la même vitesse</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">D</div>
+        <div>Mettre le clignotant et ralentir progressivement</div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> Le feu orange fixe signifie « attention, le feu va passer au rouge ». Vous devez impérativement freiner et vous arrêter si cela est possible sans danger. L&#39;orange ne signifie jamais « accélérer ». Un arrêt au orange est toujours préféré à une course contre le feu.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 3 / 40</div>
+    <div class="quiz-category" style="background:#0053A015;color:#0053A0;border:1px solid #0053A030">Vitesse</div>
+    <div class="quiz-question">Quelle est la vitesse maximale autorisée en agglomération par temps de pluie ?</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--red);font-weight:600"></span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/3fa5600813a1.jpg" alt="Question 3" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option">
+        <div class="quiz-option-letter">A</div>
+        <div>30 km/h</div>
+      </div>
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">B</div>
+        <div>50 km/h <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">C</div>
+        <div>60 km/h</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">D</div>
+        <div>40 km/h</div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> En agglomération, la vitesse est limitée à 50 km/h, y compris par temps de pluie. C&#39;est une règle fondamentale du code de la route que tous les conducteurs doivent connaître. En cas de pluie, la distance d&#39;arrêt augmente considérablement.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 4 / 40</div>
+    <div class="quiz-category" style="background:#FF980015;color:#FF9800;border:1px solid #FF980030">Stationnement</div>
+    <div class="quiz-question">Parmi ces situations, laquelle constitue un stationnement dangereux ?</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--red);font-weight:600"></span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/30f8f81a119e.jpg" alt="Question 4" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option">
+        <div class="quiz-option-letter">A</div>
+        <div>Stationner en créneau sur le côté droit</div>
+      </div>
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">B</div>
+        <div>Stationner devant un passage piéton <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">C</div>
+        <div>Stationner en épi dans un parking</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">D</div>
+        <div>Stationner le long d&#39;un trottoir en zone résidentielle</div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> Stationner devant un passage piéton est un stationnement très dangereux car vous masquez les piétons aux autres usagers de la route. C&#39;est une infraction au code de la route passible d&#39;une amende forfaitaire et d&#39;un retrait de point sur le permis.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 5 / 40</div>
+    <div class="quiz-category" style="background:#00BCD415;color:#00BCD4;border:1px solid #00BCD430">Intersections</div>
+    <div class="quiz-question">Vous arrivez à un STOP. Quel est le bon comportement ?</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--red);font-weight:600"></span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/5cd0ca32848e.jpg" alt="Question 5" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option">
+        <div class="quiz-option-letter">A</div>
+        <div>Ralentir légèrement sans vous arrêter si la route est dégagée</div>
+      </div>
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">B</div>
+        <div>Vous arrêter complètement, marquer un temps d&#39;arrêt, puis vérifier <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">C</div>
+        <div>Mettre votre clignotant gauche et continuer</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">D</div>
+        <div>Klaxonner pour avertir les autres usagers</div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> Un panneau STOP impose l&#39;arrêt complet du véhicule. Vous devez marquer un temps d&#39;arrêt réel (les roues doivent cesser de tourner), vérifier visuellement à gauche, à droite et de nouveau à gauche avant de vous engager. Même si la route semble dégagée, l&#39;arrêt est obligatoire.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 6 / 40</div>
+    <div class="quiz-category" style="background:#99915;color:#999;border:1px solid #99930">Distance de sécurité</div>
+    <div class="quiz-question">Quelle est la distance de sécurité minimale à respecter sur autoroute ?</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--red);font-weight:600"></span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/74d4d63bd3ad.png" alt="Question 6" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option">
+        <div class="quiz-option-letter">A</div>
+        <div>50 mètres environ</div>
+      </div>
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">B</div>
+        <div>La distance parcourue en 2 secondes <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">C</div>
+        <div>100 mètres au minimum</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">D</div>
+        <div>2 lignes de la bande d&#39;arrêt d&#39;urgence</div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> La règle des 2 secondes est la méthode recommandée pour évaluer la distance de sécurité. Choisissez un point fixe (un panneau, un arbre), et vérifiez qu&#39;il vous faut au moins 2 secondes pour l&#39;atteindre après le véhicule qui vous précède. Sur autoroute à 130 km/h, cela représente environ 73 mètres.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 7 / 40</div>
+    <div class="quiz-category" style="background:#99915;color:#999;border:1px solid #99930">Téléphone au volant</div>
+    <div class="quiz-question">L&#39;utilisation du téléphone portable tenu en main en conduisant est :</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--red);font-weight:600"></span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/b31bfa7e5163.jpeg" alt="Question 7" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option">
+        <div class="quiz-option-letter">A</div>
+        <div>Autorisée si vous êtes arrêté au feu rouge</div>
+      </div>
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">B</div>
+        <div>Interdite en toutes circonstances <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">C</div>
+        <div>Autorisée pour les appels courts</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">D</div>
+        <div>Autorisée si vous utilisez un kit mains-libres filaire</div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> Depuis 2018, l&#39;utilisation du téléphone portable tenu en main est interdite même lorsque le véhicule est à l&#39;arrêt (feu rouge, embouteillage, stop). La seule exception est le stationnement. L&#39;infraction est punie d&#39;une amende de 135 euros et d&#39;un retrait de 3 points sur le permis.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 8 / 40</div>
+    <div class="quiz-category" style="background:#99915;color:#999;border:1px solid #99930">Alcoolémie</div>
+    <div class="quiz-question">Le taux d&#39;alcoolémie maximal autorisé pour un jeune conducteur est de :</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--red);font-weight:600"></span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/e4a805f3cd96.jpeg" alt="Question 8" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">A</div>
+        <div>0,2 g/l de sang <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">B</div>
+        <div>0,5 g/l de sang</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">C</div>
+        <div>0,0 g/l de sang (tolérance zéro)</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">D</div>
+        <div>0,8 g/l de sang</div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> Pour les jeunes conducteurs en permis probatoire, le taux d&#39;alcoolémie maximal est de 0,2 g/l dans le sang (soit 0,10 mg/l d&#39;air expiré). Cela équivaut pratiquement à une consommation zéro. En cas de dépassement, le permis probatoire est automatiquement annulé.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 9 / 40</div>
+    <div class="quiz-category" style="background:#99915;color:#999;border:1px solid #99930">Ceinture de sécurité</div>
+    <div class="quiz-question">À partir de quel âge un enfant peut-il être attaché avec la ceinture de sécurité adulte ?</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--red);font-weight:600"></span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/e34b8e63b845.png" alt="Question 9" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option">
+        <div class="quiz-option-letter">A</div>
+        <div>À partir de 8 ans</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">B</div>
+        <div>À partir de 10 ans</div>
+      </div>
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">C</div>
+        <div>Dès qu&#39;il mesure plus de 1,35 m <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">D</div>
+        <div>À partir de 6 ans</div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> Un enfant peut utiliser la ceinture de sécurité adulte à partir du moment où il mesure plus de 1,35 m. En dessous de cette taille, il doit obligatoirement être installé dans un dispositif de retenue homologué adapté à son poids et à sa morphologie (siège auto, réhausseur).
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 10 / 40</div>
+    <div class="quiz-category" style="background:#99915;color:#999;border:1px solid #99930">Panneaux de signalisation</div>
+    <div class="quiz-question">Ce panneau rond avec fond bleu et un vélo indique :</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--red);font-weight:600"></span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/4d0282fa1fd6.jpg" alt="Question 10" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">A</div>
+        <div>Une voie cyclable obligatoire <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">B</div>
+        <div>Une piste cyclable conseillée</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">C</div>
+        <div>Un parking à vélos</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">D</div>
+        <div>Une zone de rencontre</div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> Un panneau rond à fond bleu avec un pictogramme indique une obligation. Le panneau avec un vélo signifie que vous êtes obligé d&#39;utiliser la voie cyclable si vous roulez à vélo, et que les véhicules motorisés ne sont pas autorisés sur cette voie.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 11 / 40</div>
+    <div class="quiz-category" style="background:#FFCC0015;color:#FFCC00;border:1px solid #FFCC0030">Priorités de passage</div>
+    <div class="quiz-question">Vous roulez sur une route sans signalisation et arrivez à une intersection en même temps qu&#39;un véhicule venant de votre gauche. Qui a la priorité ?</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--green);font-weight:600">facile</span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/8297974d2432.jpg" alt="Question 11" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option">
+        <div class="quiz-option-letter">A</div>
+        <div>Le véhicule venant de gauche, car il est plus proche du centre</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">B</div>
+        <div>Aucune priorité, il faut négocier</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">C</div>
+        <div>Le véhicule le plus rapide</div>
+      </div>
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">D</div>
+        <div>Vous, car vous venez de droite <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> En l&#39;absence de toute signalisation (ni panneau de priorité, ni feu), la règle générale de la priorité à droite s&#39;applique. Vous devez donc céder le passage aux véhicules venant de votre droite. Dans cette situation, c&#39;est vous qui avez la priorité car l&#39;autre véhicule vient de votre gauche.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 12 / 40</div>
+    <div class="quiz-category" style="background:#FFCC0015;color:#FFCC00;border:1px solid #FFCC0030">Priorités de passage</div>
+    <div class="quiz-question">Un panneau triangulaire avec fond rouge et un losange blanc horizontal vous indique :</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--yellow);font-weight:600">moyen</span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/83745ec09506.jpg" alt="Question 12" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option">
+        <div class="quiz-option-letter">A</div>
+        <div>Un danger</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">B</div>
+        <div>Un stop</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">C</div>
+        <div>Un cédez-le-passage</div>
+      </div>
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">D</div>
+        <div>Une route prioritaire <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> Le panneau losange blanc sur fond rouge (triangle) indique que vous êtes sur une route prioritaire. Vous bénéficiez de la priorité aux intersections situées sur cette route, sauf signalisation contraire. Les usagers venant des routes perpendiculaires doivent vous céder le passage.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 13 / 40</div>
+    <div class="quiz-category" style="background:#FF174415;color:#FF1744;border:1px solid #FF174430">Feux tricolores</div>
+    <div class="quiz-question">Vous arrivez à un feu tricolore et le feu est éteint. Quel comportement adopter ?</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--yellow);font-weight:600">moyen</span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/927903108e27.jpg" alt="Question 13" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">A</div>
+        <div>Appliquer la règle de priorité à droite <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">B</div>
+        <div>Passer normalement car le feu est en panne</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">C</div>
+        <div>Attendre indéfiniment que le feu se rallume</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">D</div>
+        <div>Faire demi-tour immédiatement</div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> Lorsqu&#39;un feu tricolore est éteint (en panne), l&#39;intersection doit être traitée comme un carrefour non signalisé. C&#39;est la règle de la priorité à droite qui s&#39;applique. Vous devez ralentir, vérifier à gauche et à droite, et céder le passage au véhicule venant de droite.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 14 / 40</div>
+    <div class="quiz-category" style="background:#0053A015;color:#0053A0;border:1px solid #0053A030">Vitesse</div>
+    <div class="quiz-question">Par temps de pluie, quelle est la vitesse maximale autorisée sur autoroute pour un véhicule sans remorque ?</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--yellow);font-weight:600">moyen</span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/1f4766088a1f.jpg" alt="Question 14" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option">
+        <div class="quiz-option-letter">A</div>
+        <div>90 km/h</div>
+      </div>
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">B</div>
+        <div>110 km/h <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">C</div>
+        <div>130 km/h</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">D</div>
+        <div>80 km/h</div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> Par temps de pluie ou autres précipitations, la vitesse maximale sur autoroute est abaissée de 130 km/h à 110 km/h pour les véhicules légers. Pour les jeunes conducteurs en permis probatoire, la vitesse est toujours limitée à 110 km/h, quelle que soit la météo.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 15 / 40</div>
+    <div class="quiz-category" style="background:#FF980015;color:#FF9800;border:1px solid #FF980030">Stationnement</div>
+    <div class="quiz-question">Est-il autorisé de stationner sur un trottoir si le véhicule ne gêne pas les piétons ?</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--green);font-weight:600">facile</span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/c27df05172b2.jpeg" alt="Question 15" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option">
+        <div class="quiz-option-letter">A</div>
+        <div>Oui, si le trottoir est large</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">B</div>
+        <div>Oui, si le véhicule est petit (moto, scooter)</div>
+      </div>
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">C</div>
+        <div>Non, le stationnement sur trottoir est interdit sauf emplacements spécifiques <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">D</div>
+        <div>Oui, pendant la nuit uniquement</div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> Le stationnement sur les trottoirs est interdit pour tous les véhicules, y compris les deux-roues, sauf emplacements délimités et signalés. Même si vous estimez ne pas gêner les piétons, le stationnement sur trottoir est une infraction passible d&#39;une amende de 135 euros. Les deux-roues motorisés ne sont pas exemptés.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 16 / 40</div>
+    <div class="quiz-category" style="background:#00BCD415;color:#00BCD4;border:1px solid #00BCD430">Intersections</div>
+    <div class="quiz-question">Vous souhaitez tourner à gauche dans une intersection. Où devez-vous vous placer ?</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--red);font-weight:600">difficile</span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/4b2cf83a7912.jpg" alt="Question 16" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option">
+        <div class="quiz-option-letter">A</div>
+        <div>Sur la voie de droite</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">B</div>
+        <div>N&#39;importe où, tant que vous mettez le clignotant</div>
+      </div>
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">C</div>
+        <div>Au milieu de la chaussée, dans le sens de votre trajectoire <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">D</div>
+        <div>Sur la gauche, dans la voie des véhicules arrivant en face</div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> Pour tourner à gauche, vous devez vous placer dans la partie gauche de votre voie (au milieu de la chaussée, côté gauche), tout en restant dans votre sens de circulation. Ne vous décalez pas dans la voie inverse. Attendez que la voie soit libre dans les deux sens avant d&#39;engager votre tour. Cédez le passage aux véhicules venant en face.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 17 / 40</div>
+    <div class="quiz-category" style="background:#99915;color:#999;border:1px solid #99930">Distance de sécurité</div>
+    <div class="quiz-question">Sur route mouillée, comment la distance d&#39;arrêt est-elle modifiée par rapport à une route sèche ?</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--red);font-weight:600">difficile</span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/dfba35f7649a.jpg" alt="Question 17" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option">
+        <div class="quiz-option-letter">A</div>
+        <div>Elle ne change pas</div>
+      </div>
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">B</div>
+        <div>Elle est augmentée d&#39;environ 50 % <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">C</div>
+        <div>Elle est doublée</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">D</div>
+        <div>Elle est réduite grâce à l&#39;ABS</div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> Sur route mouillée, la distance d&#39;arrêt est augmentée d&#39;environ 50 % par rapport à une route sèche. Par exemple, à 90 km/h, la distance d&#39;arrêt sur sol sec est d&#39;environ 81 mètres, et sur sol mouillé elle atteint environ 121 mètres. C&#39;est pourquoi il est indispensable de réduire sa vitesse et d&#39;augmenter la distance de sécurité par temps de pluie.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 18 / 40</div>
+    <div class="quiz-category" style="background:#99915;color:#999;border:1px solid #99930">Alcoolémie</div>
+    <div class="quiz-question">Combien de temps faut-il en moyenne pour éliminer un verre d&#39;alcool ?</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--yellow);font-weight:600">moyen</span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/947e51c64fef.jpg" alt="Question 18" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option">
+        <div class="quiz-option-letter">A</div>
+        <div>30 minutes</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">B</div>
+        <div>15 minutes</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">C</div>
+        <div>2 heures</div>
+      </div>
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">D</div>
+        <div>1 heure <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> Il faut en moyenne 1 heure pour éliminer un verre d&#39;alcool standard (10 grammes d&#39;alcool pur). Attention : le café fort, la douche froide ou l&#39;air frais n&#39;accélèrent en rien l&#39;élimination de l&#39;alcool. Seul le temps permet de réduire le taux d&#39;alcoolémie. Si vous avez consommé plusieurs verres, attendez proportionnellement plus longtemps.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 19 / 40</div>
+    <div class="quiz-category" style="background:#99915;color:#999;border:1px solid #99930">Dépassement</div>
+    <div class="quiz-question">Quel est le bon comportement avant de dépasser un autre véhicule ?</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--green);font-weight:600">facile</span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/97c6aff0df9d.png" alt="Question 19" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">A</div>
+        <div>Vérifier les rétroviseurs et l&#39;angle mort, mettre le clignotant gauche, puis dépasser si la voie est libre <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">B</div>
+        <div>Mettre le clignotant gauche, vérifier les rétroviseurs, puis dépasser</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">C</div>
+        <div>Klaxonner pour prévenir, puis dépasser immédiatement</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">D</div>
+        <div>Accélérer dans la voie de droite avant de se décaler</div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> Avant tout dépassement, vous devez : (1) vérifier les rétroviseurs intérieur et extérieur, (2) jeter un coup d&#39;œil dans l&#39;angle mort gauche, (3) vous assurer que la visibilité est suffisante et la voie libre, (4) mettre votre clignotant gauche, (5) déboîter et dépasser, (6) mettre le clignotant droit, (7) vous rabattre quand vous voyez le véhicule dépassé dans le rétroviseur intérieur.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 20 / 40</div>
+    <div class="quiz-category" style="background:#99915;color:#999;border:1px solid #99930">Dépassement</div>
+    <div class="quiz-question">Dans lesquels de ces cas le dépassement est-il strictement interdit ?</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--yellow);font-weight:600">moyen</span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/6cd74655cdd8.jpg" alt="Question 20" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option">
+        <div class="quiz-option-letter">A</div>
+        <div>Uniquement lorsqu&#39;une ligne blanche continue sépare les voies</div>
+      </div>
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">B</div>
+        <div>Lorsqu&#39;une ligne blanche continue sépare les voies, à l&#39;approche d&#39;un virage sans visibilité, et d&#39;un sommet de côte <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">C</div>
+        <div>Uniquement en ville</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">D</div>
+        <div>Uniquement la nuit</div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> Le dépassement est interdit dans plusieurs cas : lorsque la signalisation l&#39;interdit (ligne blanche continue), lorsque la visibilité vers l&#39;avant est insuffisante (virage, sommet de côte, intersection non signalisée), à l&#39;approche d&#39;un passage à niveau non gardé, et lorsqu&#39;un véhicule vous dépasse. Ces interdictions visent à garantir la sécurité de tous les usagers.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 21 / 40</div>
+    <div class="quiz-category" style="background:#99915;color:#999;border:1px solid #99930">Dépassement</div>
+    <div class="quiz-question">Vous dépassez un cycliste. Quelle distance latérale minimale devez-vous respecter en agglomération ?</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--red);font-weight:600">difficile</span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/2c66cf381ad1.jpg" alt="Question 21" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option">
+        <div class="quiz-option-letter">A</div>
+        <div>0,5 mètre</div>
+      </div>
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">B</div>
+        <div>1 mètre <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">C</div>
+        <div>2 mètres</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">D</div>
+        <div>Aucune distance n&#39;est imposée</div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> Depuis la loi Mobilités de 2019, le délai de distance latérale minimale pour dépasser un cycliste est fixé à 1 mètre en agglomération et 1,5 mètre hors agglomération. En cas de non-respect, vous risquez une amende de 135 euros (contravention de 4e classe) et un retrait de 3 points sur le permis de conduire.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 22 / 40</div>
+    <div class="quiz-category" style="background:#99915;color:#999;border:1px solid #99930">Dépassement</div>
+    <div class="quiz-question">Vous êtes sur une voie à double sens et un véhicule devant vous roule très lentement. Un véhicule arrive en face. Que devez-vous faire ?</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--yellow);font-weight:600">moyen</span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/97c6aff0df9d.png" alt="Question 22" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option">
+        <div class="quiz-option-letter">A</div>
+        <div>Accélérer pour terminer le dépassement rapidement</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">B</div>
+        <div>Serrer sur la droite au maximum et continuer le dépassement</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">C</div>
+        <div>Klaxonner pour que le véhicule lent accélère</div>
+      </div>
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">D</div>
+        <div>Renoncer au dépassement et vous rabattre derrière le véhicule lent <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> Si un véhicule arrive en face pendant votre manœuvre de dépassement, vous devez immédiatement renoncer et vous rabattre derrière le véhicule lent. Il ne faut jamais accélérer pour « finir » un dépassement risqué. La prudence et le renoncement sont toujours préférables à un risque d&#39;accident frontal.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 23 / 40</div>
+    <div class="quiz-category" style="background:#99915;color:#999;border:1px solid #99930">Rond-points / Giratoires</div>
+    <div class="quiz-question">Comment devez-vous signaler votre sortie dans un rond-point ?</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--green);font-weight:600">facile</span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/3b23861adeda.jpg" alt="Question 23" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option">
+        <div class="quiz-option-letter">A</div>
+        <div>Mettre le clignotant gauche en entrant, puis le clignotant droit en sortant</div>
+      </div>
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">B</div>
+        <div>Mettre le clignotant droit dès que vous dépassez la sortie précédant la vôtre <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">C</div>
+        <div>Ne rien mettre, les clignotants sont facultatifs dans un rond-point</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">D</div>
+        <div>Mettre le clignotant gauche tout le long du parcours</div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> Dans un giratoire, le clignotant droit doit être mis dès que vous avez dépassé la sortie qui précède celle que vous souhaitez emprunter. Cela informe les véhicules entrant dans le giratoire et ceux circulant à l&#39;intérieur de votre intention de sortir. Le clignotant gauche est optionnel à l&#39;entrée mais recommandé si vous allez faire plus d&#39;un tour.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 24 / 40</div>
+    <div class="quiz-category" style="background:#99915;color:#999;border:1px solid #99930">Rond-points / Giratoires</div>
+    <div class="quiz-question">Un véhicule est déjà engagé dans le giratoire au moment où vous souhaitez y entrer. Que devez-vous faire ?</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--yellow);font-weight:600">moyen</span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/5f6ea1521240.jpg" alt="Question 24" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option">
+        <div class="quiz-option-letter">A</div>
+        <div>Entrer quand même si vous êtes sur la route prioritaire</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">B</div>
+        <div>Accélérer pour entrer avant l&#39;autre véhicule</div>
+      </div>
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">C</div>
+        <div>Céder le passage au véhicule déjà dans le giratoire <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">D</div>
+        <div>Klaxonner pour signaler votre présence</div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> La règle générale en France est que le véhicule circulant dans le giratoire est prioritaire. Les véhicules souhaitant s&#39;engager doivent céder le passage à ceux qui sont déjà à l&#39;intérieur. Cette règle a remplacé l&#39;ancienne règle de priorité à droite dans les giratoires. Attention : dans certains giratoires (signalés par un panneau « Vous n&#39;avez pas la priorité »), la règle de priorité à droite peut s&#39;appliquer.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 25 / 40</div>
+    <div class="quiz-category" style="background:#99915;color:#999;border:1px solid #99930">Rond-points / Giratoires</div>
+    <div class="quiz-question">Vous circulez dans un giratoire et vous souhaitez prendre la première sortie à droite. Dans quelle voie devez-vous vous placer ?</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--green);font-weight:600">facile</span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/3b23861adeda.jpg" alt="Question 25" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option">
+        <div class="quiz-option-letter">A</div>
+        <div>La voie de gauche (extérieure)</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">B</div>
+        <div>N&#39;importe quelle voie</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">C</div>
+        <div>Au centre du giratoire</div>
+      </div>
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">D</div>
+        <div>La voie de droite (intérieure) <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> Pour prendre la première sortie à droite dans un giratoire, vous devez vous placer dans la voie de droite (voie extérieure du giratoire) dès votre entrée. C&#39;est la voie la plus adaptée pour les sorties rapides. Si vous devez faire plus d&#39;un demi-tour, placez-vous dans la voie de gauche, puis décalez-vous progressivement vers la droite à l&#39;approche de votre sortie.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 26 / 40</div>
+    <div class="quiz-category" style="background:#99915;color:#999;border:1px solid #99930">Autoroutes</div>
+    <div class="quiz-question">En cas de panne sur l&#39;autoroute, quel est le premier réflexe à avoir après vous être arrêté sur la bande d&#39;arrêt d&#39;urgence ?</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--green);font-weight:600">facile</span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/a4cf275ad9ba.jpg" alt="Question 26" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option">
+        <div class="quiz-option-letter">A</div>
+        <div>Appeler le dépanneur immédiatement</div>
+      </div>
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">B</div>
+        <div>Mettre le gilet de haute visibilité AVANT de sortir du véhicule <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">C</div>
+        <div>Sortir du véhicule pour vérifier le problème</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">D</div>
+        <div>Attendre à l&#39;intérieur du véhicule que la situation s&#39;améliore</div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> En cas de panne sur autoroute, la procédure de sécurité est : (1) allumer les feux de détresse, (2) enfilez votre gilet de haute visibilité AVANT de sortir du véhicule, (3) garez-vous le plus à droite possible sur la bande d&#39;arrêt d&#39;urgence, (4) sortez par la porte côté droit (côté barrière), (5) placez-vous derrière la glissière de sécurité, (6) appelez les secours via un téléphone d&#39;urgence.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 27 / 40</div>
+    <div class="quiz-category" style="background:#99915;color:#999;border:1px solid #99930">Autoroutes</div>
+    <div class="quiz-question">Quelle est la vitesse minimale obligatoire sur la voie de gauche d&#39;une autoroute ?</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--red);font-weight:600">difficile</span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/1dfe9bd78842.jpg" alt="Question 27" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option">
+        <div class="quiz-option-letter">A</div>
+        <div>80 km/h</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">B</div>
+        <div>90 km/h</div>
+      </div>
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">C</div>
+        <div>Il n&#39;y a pas de vitesse minimale sur autoroute <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">D</div>
+        <div>110 km/h</div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> Il n&#39;existe pas de vitesse minimale obligatoire sur autoroute en France. Cependant, roulant trop lentement sur la voie de gauche, vous pouvez créer un danger pour les autres usagers et être verbalisé pour « circulation à une vitesse anormalement réduite ». La voie de gauche est réservée au dépassement : une fois le dépassement effectué, vous devez vous rabattre sur la voie de droite.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 28 / 40</div>
+    <div class="quiz-category" style="background:#99915;color:#999;border:1px solid #99930">Autoroutes</div>
+    <div class="quiz-question">Un panneaux d&#39;autoroute avec un rectangle vert et un pictogramme d&#39;hôpital indique :</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--yellow);font-weight:600">moyen</span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/3fa5600813a1.jpg" alt="Question 28" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option">
+        <div class="quiz-option-letter">A</div>
+        <div>Qu&#39;il y a un hôpital à la prochaine sortie</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">B</div>
+        <div>Qu&#39;une ambulance est en intervention sur l&#39;autoroute</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">C</div>
+        <div>Qu&#39;il faut réduire sa vitesse à 90 km/h</div>
+      </div>
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">D</div>
+        <div>Qu&#39;il y a un poste de secours ou un service médical sur l&#39;aire de repos <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> Les rectangles verts sur autoroute sont des panneaux de services. Le pictogramme d&#39;hôpital indique la présence d&#39;un poste de secours ou d&#39;un service médical sur une aire de repos à proximité. Les panneaux d&#39;autoroute de forme rectangulaire et de couleur verte ou bleue vous informent sur les services disponibles : stations-service, restaurants, aires de repos, hôtels, etc.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 29 / 40</div>
+    <div class="quiz-category" style="background:#99915;color:#999;border:1px solid #99930">Panneaux d&#39;interdiction</div>
+    <div class="quiz-question">Un panneau rond avec fond blanc, bordure rouge et une voiture avec une remorque barrée signifie :</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--yellow);font-weight:600">moyen</span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/1bbf4a968d08.jpg" alt="Question 29" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option">
+        <div class="quiz-option-letter">A</div>
+        <div>Interdiction de remorquer un véhicule en panne</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">B</div>
+        <div>Limitation de poids pour les véhicules avec remorque</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">C</div>
+        <div>Sens interdit pour tous les véhicules</div>
+      </div>
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">D</div>
+        <div>Interdiction aux véhicules avec remorque de circuler <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> Les panneaux d&#39;interdiction ont un fond blanc entouré d&#39;un liseré rouge. Le pictogramme barré d&#39;une ligne rouge diagonale indique ce qui est interdit. Dans ce cas, les véhicules tractant une remorque (ou une caravane) ne sont pas autorisés à circuler sur cette section de route. Le non-respect de cette interdiction est passible d&#39;une amende de 135 euros.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 30 / 40</div>
+    <div class="quiz-category" style="background:#99915;color:#999;border:1px solid #99930">Panneaux d&#39;interdiction</div>
+    <div class="quiz-question">Que signifie un panneau rond blanc avec bordure rouge et le chiffre « 3,5 t » barré ?</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--green);font-weight:600">facile</span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/b448a09ef34b.jpg" alt="Question 30" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">A</div>
+        <div>Interdiction aux véhicules de plus de 3,5 tonnes <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">B</div>
+        <div>Poids maximum autorisé de 3,5 tonnes</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">C</div>
+        <div>Interdiction aux véhicules de moins de 3,5 tonnes</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">D</div>
+        <div>Limitation de vitesse à 3,5 km/h</div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> Ce panneau interdit le passage aux véhicules dont le poids total autorisé en charge (PTAC) dépasse 3,5 tonnes. Cela concerne principalement les poids lourds, les camions et certains utilitaires lourds. Les véhicules particuliers (PTAC ≤ 3,5 t) ne sont pas concernés par cette interdiction et peuvent circuler librement.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 31 / 40</div>
+    <div class="quiz-category" style="background:#99915;color:#999;border:1px solid #99930">Panneaux d&#39;interdiction</div>
+    <div class="quiz-question">Un panneau rond blanc avec bordure rouge et un pictogramme de vélo barré signifie :</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--green);font-weight:600">facile</span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/4d0282fa1fd6.jpg" alt="Question 31" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option">
+        <div class="quiz-option-letter">A</div>
+        <div>Une piste cyclable</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">B</div>
+        <div>Une zone de réduction de vitesse pour les vélos</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">C</div>
+        <div>Un passage pour vélos</div>
+      </div>
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">D</div>
+        <div>L&#39;interdiction de circuler pour les cyclistes <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> Le panneau rond à fond blanc avec bordure rouge et un vélo barré d&#39;une ligne diagonale rouge interdit la circulation aux cyclistes sur cette voie. À ne pas confondre avec le panneau d&#39;obligation (fond bleu, vélo non barré) qui impose l&#39;usage d&#39;une piste cyclable. L&#39;interdiction peut concerner certaines voies rapides, tunnels ou sections dangereuses.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 32 / 40</div>
+    <div class="quiz-category" style="background:#99915;color:#999;border:1px solid #99930">Panneaux d&#39;obligation</div>
+    <div class="quiz-question">Un panneau rond bleu avec une flèche blanche courbée vers la droite oblige à :</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--yellow);font-weight:600">moyen</span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/1bbf4a968d08.jpg" alt="Question 32" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option">
+        <div class="quiz-option-letter">A</div>
+        <div>Tourner à droite au prochain carrefour</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">B</div>
+        <div>Contourner un obstacle par la droite</div>
+      </div>
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">C</div>
+        <div>Suivre la direction indiquée par la flèche <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">D</div>
+        <div>Céder le passage à droite</div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> Les panneaux d&#39;obligation (ronds bleus avec pictogramme blanc) imposent une direction à suivre. Une flèche courbée vers la droite oblige les usagers à suivre cette direction. Ces panneaux se trouvent souvent à la sortie de ronds-points ou aux carrefours complexes pour guider le trafic. Ne pas respecter cette obligation est une infraction au code de la route.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 33 / 40</div>
+    <div class="quiz-category" style="background:#99915;color:#999;border:1px solid #99930">Panneaux d&#39;obligation</div>
+    <div class="quiz-question">Que signifie le panneau rond bleu avec des flocons de neige ?</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--red);font-weight:600">difficile</span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/b448a09ef34b.jpg" alt="Question 33" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">A</div>
+        <div>L&#39;obligation d&#39;équiper son véhicule de pneus neige <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">B</div>
+        <div>L&#39;obligation de circuler avec des chaînes</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">C</div>
+        <div>L&#39;information qu&#39;il va neiger</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">D</div>
+        <div>L&#39;interdiction de circuler en cas de neige</div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> Le panneau rond bleu avec des flocons de neige indique l&#39;obligation d&#39;équiper son véhicule de pneus neige (marqués M+S ou 3PMSF) ou de disposer de chaînes à bord. Ce panneau est souvent accompagné d&#39;un panneau de localisation précisant les sections de route concernées. Depuis novembre 2021, cette signalisation remplace l&#39;ancien système de « snow zones ».
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 34 / 40</div>
+    <div class="quiz-category" style="background:#99915;color:#999;border:1px solid #99930">Panneaux d&#39;obligation</div>
+    <div class="quiz-question">Un panneau rond bleu avec le chiffre « 50 » impose :</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--red);font-weight:600">difficile</span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/4d0282fa1fd6.jpg" alt="Question 34" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option">
+        <div class="quiz-option-letter">A</div>
+        <div>Une vitesse maximale de 50 km/h</div>
+      </div>
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">B</div>
+        <div>Une vitesse minimale de 50 km/h <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">C</div>
+        <div>Une vitesse recommandée de 50 km/h</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">D</div>
+        <div>Une limitation de poids de 50 tonnes</div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> Attention : un panneau rond bleu impose une vitesse MINIMALE, contrairement au panneau rond blanc à bordure rouge qui impose une vitesse maximale. Le panneau bleu avec « 50 » signifie que vous ne devez pas rouler en dessous de 50 km/h sur cette voie. Ce type de panneau se trouve souvent sur les voies rapides urbaines pour éviter que des véhicules lents ne créent de la dangerosité.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 35 / 40</div>
+    <div class="quiz-category" style="background:#99915;color:#999;border:1px solid #99930">Traversée de villages / zones</div>
+    <div class="quiz-question">En entrant dans une agglomération signalée par un panneau rectangulaire blanc avec le nom de la commune, la vitesse est limitée à :</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--green);font-weight:600">facile</span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/1f4766088a1f.jpg" alt="Question 35" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option">
+        <div class="quiz-option-letter">A</div>
+        <div>30 km/h</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">B</div>
+        <div>70 km/h</div>
+      </div>
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">C</div>
+        <div>50 km/h <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">D</div>
+        <div>80 km/h</div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> Le panneau d&#39;entrée d&#39;agglomération (rectangle blanc avec le nom de la commune en noir, encadré) marque le début de la zone urbaine où la vitesse est limitée à 50 km/h. Cette limitation s&#39;applique dès que vous franchissez ce panneau, même si la route semble large et dégagée. Certaines communes ont mis en place des zones à 30 km/h sur l&#39;ensemble de leur territoire.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 36 / 40</div>
+    <div class="quiz-category" style="background:#99915;color:#999;border:1px solid #99930">Traversée de villages / zones</div>
+    <div class="quiz-question">Quelle est la particularité d&#39;une « zone de rencontre » signalée par un panneau carré bleu avec un piéton, un vélo et une maison ?</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--red);font-weight:600">difficile</span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/3fa5600813a1.jpg" alt="Question 36" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">A</div>
+        <div>La vitesse est limitée à 20 km/h et les piétons ont la priorité sur toute la chaussée <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">B</div>
+        <div>La vitesse est limitée à 30 km/h et les véhicules sont prioritaires</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">C</div>
+        <div>Seuls les véhicules électriques sont autorisés</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">D</div>
+        <div>Il s&#39;agit d&#39;une zone piétonne où les véhicules sont interdits</div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> Dans une zone de rencontre, la vitesse est limitée à 20 km/h. Les piétons ont le droit de circuler sur toute la largeur de la chaussée et ont la priorité sur les véhicules. Les véhicules ne peuvent pas dépasser les piétons. Le stationnement est réglementé. Tous les usagers (piétons, cyclistes, automobilistes) partagent l&#39;espace de manière équitable.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 37 / 40</div>
+    <div class="quiz-category" style="background:#99915;color:#999;border:1px solid #99930">Véhicules prioritaires</div>
+    <div class="quiz-question">Vous entendez les sirènes d&#39;un véhicule d&#39;intervention d&#39;urgence (pompier, ambulance, police) derrière vous. Que devez-vous faire ?</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--green);font-weight:600">facile</span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/0bff1542359a.png" alt="Question 37" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option">
+        <div class="quiz-option-letter">A</div>
+        <div>Accélérer pour dégager la voie rapidement</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">B</div>
+        <div>Mettre vos feux de détresse et continuer</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">C</div>
+        <div>Continuer normalement, il vous dépassera</div>
+      </div>
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">D</div>
+        <div>Ralentir, vous ranger sur le côté droit et vous arrêter si nécessaire <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> Lorsqu&#39;un véhicule d&#39;intervention d&#39;urgence (gyrophare bleu et sirène) approche, vous devez faciliter son passage : ralentissez, serrez sur le côté droit de la chaussée et arrêtez-vous si nécessaire. N&#39;accélérez jamais. Le véhicule d&#39;urgence bénéficie de la priorité de passage et peut être dispensé de certaines règles du code de la route, mais il reste responsable de sa sécurité et de celle des autres.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 38 / 40</div>
+    <div class="quiz-category" style="background:#99915;color:#999;border:1px solid #99930">Véhicules prioritaires</div>
+    <div class="quiz-question">Un bus urbain avec le clignotant droit allumé est à l&#39;arrêt à une station. Que devez-vous faire ?</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--red);font-weight:600">difficile</span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/8297974d2432.jpg" alt="Question 38" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option">
+        <div class="quiz-option-letter">A</div>
+        <div>Dépasser le bus par la gauche à vitesse réduite</div>
+      </div>
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">B</div>
+        <div>Céder le passage au bus qui veut reprendre sa place dans la circulation <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">C</div>
+        <div>Klaxonner pour avertir le bus de votre présence</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">D</div>
+        <div>Vous arrêter derrière le bus et attendre qu&#39;il reparte</div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> En agglomération, lorsque un bus est à l&#39;arrêt à une station et signale son intention de repartir (clignotant droit), les véhicules qui le suivent doivent lui céder le passage. Cette règle s&#39;applique uniquement en agglomération. Hors agglomération, cette obligation n&#39;existe pas et le bus doit attendre que la voie soit libre pour repartir.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 39 / 40</div>
+    <div class="quiz-category" style="background:#99915;color:#999;border:1px solid #99930">Marche à pied / Piétons</div>
+    <div class="quiz-question">À quelle distance d&#39;un passage piéton devez-vous vous arrêter lorsqu&#39;un piéton s&#39;y engage ?</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--yellow);font-weight:600">moyen</span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/f8cf3d714034.png" alt="Question 39" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">A</div>
+        <div>5 mètres avant le passage <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">B</div>
+        <div>Au niveau du passage piéton</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">C</div>
+        <div>Dès que vous voyez le piéton, quel que soit l&#39;endroit</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">D</div>
+        <div>Vous n&#39;êtes pas obligé de vous arrêter si le piéton est sur l&#39;autre voie</div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> Dès qu&#39;un piéton s&#39;engage sur un passage piéton, même si vous êtes sur l&#39;autre voie, vous devez vous arrêter. L&#39;arrêt doit se faire avant le passage piéton, à une distance suffisante (environ 5 mètres) pour garantir la sécurité du piéton. Le non-respect de cette règle est passible d&#39;une amende de 135 euros et d&#39;un retrait de 6 points sur le permis, un des retraits les plus sévères du code de la route.
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-num">Question 40 / 40</div>
+    <div class="quiz-category" style="background:#99915;color:#999;border:1px solid #99930">Marche à pied / Piétons</div>
+    <div class="quiz-question">Un piéton traverse la route en dehors d&#39;un passage piéton. Avez-vous l&#39;obligation de vous arrêter ?</div>
+    <div class="quiz-difficulty">Difficulté : <span style="color:var(--red);font-weight:600">difficile</span></div>
+    <img class="quiz-img" src="https://sfile.chatglm.cn/images-ppt/5f62e414d3ee.jpg" alt="Question 40" loading="lazy">
+    <div class="quiz-options">
+      <div class="quiz-option">
+        <div class="quiz-option-letter">A</div>
+        <div>Non, le piéton est en infraction, il n&#39;a aucune priorité</div>
+      </div>
+      <div class="quiz-option correct">
+        <div class="quiz-option-letter">B</div>
+        <div>Oui, le conducteur doit toujours éviter de mettre en danger un piéton, même si celui-ci est en tort <strong style='color:var(--green);margin-left:6px'>✓ Bonne réponse</strong></div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">C</div>
+        <div>Uniquement si le piéton est un enfant ou une personne âgée</div>
+      </div>
+      <div class="quiz-option">
+        <div class="quiz-option-letter">D</div>
+        <div>Oui, mais uniquement si vous roulez en ville</div>
+      </div>
+    </div>
+    <div class="quiz-explanation">
+      <strong>Explanation :</strong> Même si un piéton traverse hors des passages prévus, le conducteur a l&#39;obligation de tout mettre en œuvre pour éviter de le mettre en danger. Le piéton est certes en infraction, mais le conducteur doit adapter sa vitesse et sa trajectoire. Le conducteur ne peut invoquer la faute du piéton pour se dédouaner de sa responsabilité. Cette règle est inscrite dans le code de la route (article R415-11).
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(255,204,0,0.1)">⚠️</div>
+    <div>
+      <div class="section-title">Les Panneaux de Signalisation</div>
+      <div class="section-desc">51 panneaux routiers en 10 catégories</div>
+    </div>
+    <div class="section-badge" style="background:rgba(255,204,0,0.1);color:var(--yellow)">51 panneaux</div>
+  </div>
+
+  <div id="signs-danger" class="card" style="margin-bottom:24px">
+    <div class="sign-category-header">
+      <div class="sign-category-icon">⚠️</div>
+      <div>
+        <div class="sign-category-title">Panneaux de danger</div>
+        <div class="sign-category-desc">Signaux avertisseurs indiquant un danger ou un risque. Les panneaux de danger sont de forme triangulaire avec un bord rouge et un fond blanc. Ils signalent un danger a l&#39;approche d&#39;un lieu ou d&#39;une situation particuliere. Ralentissez et soyez vigilant.</div>
+        <div class="sign-category-meta">
+          <span class="sign-meta-tag">Forme : Triangle a bordure rouge, pointe en haut</span>
+          <span class="sign-meta-tag">Couleur : Fond blanc, bordure rouge</span>
+        </div>
+        <div class="tip-box" style="margin-top:10px;margin-bottom:0"><strong>Mémo :</strong> Tous les panneaux de danger sont triangulaires avec un bord rouge. Ils PREVIENNENT d&#39;un danger a venir.</div>
+      </div>
+    </div>
+    <div class="sign-grid">
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/cbb00de48222.jpg" alt="Virage a gauche" loading="lazy">
+        <div class="sign-card-name">⬅️ Virage a gauche</div>
+        <div class="sign-card-type" style="color:#FFCC00">danger</div>
+        <div class="sign-card-desc">Avertit d&#39;un virage dangereux a gauche</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Triangle, pointe en haut<br>
+          <strong>Couleur :</strong> Fond blanc, bordure rouge, flèche noire courbée a gauche<br>
+          <strong>Sanction :</strong> Aucune sanction directe, mais non-respect du danger reel = mise en danger de la vie d&#39;autrui (2 ans prison, 30 000 euros)<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/7db007f7e32b.jpg" alt="Virage a droite" loading="lazy">
+        <div class="sign-card-name">➡️ Virage a droite</div>
+        <div class="sign-card-type" style="color:#FFCC00">danger</div>
+        <div class="sign-card-desc">Avertit d&#39;un virage dangereux a droite</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Triangle, pointe en haut<br>
+          <strong>Couleur :</strong> Fond blanc, bordure rouge, flèche noire courbée a droite<br>
+          <strong>Sanction :</strong> Mise en danger de la vie d&#39;autrui si non-respect (2 ans prison)<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/348823636aad.png" alt="Serie de virages" loading="lazy">
+        <div class="sign-card-name">🔄 Serie de virages</div>
+        <div class="sign-card-type" style="color:#FFCC00">danger</div>
+        <div class="sign-card-desc">Avertit d&#39;une succession de virages dangereux</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Triangle, pointe en haut<br>
+          <strong>Couleur :</strong> Fond blanc, bordure rouge, symbole de virages successifs en noir<br>
+          <strong>Sanction :</strong> Depassement interdit dans la zone (135 euros, 3 points)<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/fc170d826c0d.jpg" alt="Descente dangereuse" loading="lazy">
+        <div class="sign-card-name">↘️ Descente dangereuse</div>
+        <div class="sign-card-type" style="color:#FFCC00">danger</div>
+        <div class="sign-card-desc">Indique une pente a forte declivite</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Triangle, pointe en haut<br>
+          <strong>Couleur :</strong> Fond blanc, bordure rouge, pourcentage noir<br>
+          <strong>Sanction :</strong> Non-respect vitesse = amende + points selon depassement<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/b4d1c1523e55.jpg" alt="Passage a niveau sans barriere" loading="lazy">
+        <div class="sign-card-name">🚂 Passage a niveau sans barriere</div>
+        <div class="sign-card-type" style="color:#FFCC00">danger</div>
+        <div class="sign-card-desc">Signale un passage a niveau non garde</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Triangle, pointe en haut<br>
+          <strong>Couleur :</strong> Fond blanc, bordure rouge, locomotive noire<br>
+          <strong>Sanction :</strong> 3 ans prison + 4 points si non-arret avec danger<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/c696b7f439c9.jpg" alt="Chaussee glissante" loading="lazy">
+        <div class="sign-card-name">🧊 Chaussee glissante</div>
+        <div class="sign-card-type" style="color:#FFCC00">danger</div>
+        <div class="sign-card-desc">Risque de glissade sur la chaussee</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Triangle, pointe en haut<br>
+          <strong>Couleur :</strong> Fond blanc, bordure rouge, voiture avec traces de glissement<br>
+          <strong>Sanction :</strong> Non-adaptation vitesse (mise en danger possible)<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/8f22d870a97a.jpg" alt="Traversee de pietons" loading="lazy">
+        <div class="sign-card-name">🚶 Traversee de pietons</div>
+        <div class="sign-card-type" style="color:#FFCC00">danger</div>
+        <div class="sign-card-desc">Signale une zone frequemment traversee par des pietons</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Triangle, pointe en haut<br>
+          <strong>Couleur :</strong> Fond blanc, bordure rouge, silhouettes pietonnoires<br>
+          <strong>Sanction :</strong> Non-respect priorite pieton = 135 euros + 6 points + suspension permis<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/12b1d36e2c6b.jpg" alt="Route reserree" loading="lazy">
+        <div class="sign-card-name">📐 Route reserree</div>
+        <div class="sign-card-type" style="color:#FFCC00">danger</div>
+        <div class="sign-card-desc">Avertit que la route se retrecit</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Triangle, pointe en haut<br>
+          <strong>Couleur :</strong> Fond blanc, bordure rouge, resserrement de voie en noir<br>
+          <strong>Sanction :</strong> Depassement dangereux = 135 euros + 3 points<br>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="signs-interdiction" class="card" style="margin-bottom:24px">
+    <div class="sign-category-header">
+      <div class="sign-category-icon">🚫</div>
+      <div>
+        <div class="sign-category-title">Panneaux d&#39;interdiction</div>
+        <div class="sign-category-desc">Signaux qui interdisent ou restreignent la circulation. Les panneaux d&#39;interdiction sont de forme ronde avec un bord rouge. Ils imposent une limitation ou une interdiction stricte que le conducteur doit obligatoirement respecter sous peine de sanctions.</div>
+        <div class="sign-category-meta">
+          <span class="sign-meta-tag">Forme : Cercle avec bordure rouge</span>
+          <span class="sign-meta-tag">Couleur : Fond blanc ou bleu, bordure rouge, pictogramme noir ou rouge</span>
+        </div>
+        <div class="tip-box" style="margin-top:10px;margin-bottom:0"><strong>Mémo :</strong> Un cercle rouge = INTERDIT. Si le fond est blanc, l&#39;interdiction est absolue. Si le fond est bleu, c&#39;est une fin d&#39;interdiction.</div>
+      </div>
+    </div>
+    <div class="sign-grid">
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/dbeda60f4409.jpg" alt="Sens interdit" loading="lazy">
+        <div class="sign-card-name">⛔ Sens interdit</div>
+        <div class="sign-card-type" style="color:#FF1744">interdiction</div>
+        <div class="sign-card-desc">Interdiction d&#39;emprunter cette voie dans ce sens</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Cercle avec bordure rouge, barre horizontale rouge<br>
+          <strong>Couleur :</strong> Fond blanc, barre rouge horizontale<br>
+          <strong>Sanction :</strong> 135 euros + 3 points (4e classe)<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/7bb96c868a36.jpg" alt="Interdiction de depasser" loading="lazy">
+        <div class="sign-card-name">🚗 Interdiction de depasser</div>
+        <div class="sign-card-type" style="color:#FF1744">interdiction</div>
+        <div class="sign-card-desc">Le depassement est interdit pour tous les vehicules</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Cercle rouge avec voiture noire<br>
+          <strong>Couleur :</strong> Fond blanc, bordure rouge, voiture noire<br>
+          <strong>Sanction :</strong> 135 euros + 3 points<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/acec24a81922.jpg" alt="Limite de vitesse 30 km/h" loading="lazy">
+        <div class="sign-card-name">🔢 Limite de vitesse 30 km/h</div>
+        <div class="sign-card-type" style="color:#FF1744">interdiction</div>
+        <div class="sign-card-desc">Vitesse maximale autorisee : 30 km/h</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Cercle rouge avec chiffre<br>
+          <strong>Couleur :</strong> Fond blanc, bordure rouge, chiffre 30 noir<br>
+          <strong>Sanction :</strong> 135 euros + 1 a 4 points selon depassement<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/79b1623f9215.jpg" alt="Limite de vitesse 50 km/h" loading="lazy">
+        <div class="sign-card-name">🔢 Limite de vitesse 50 km/h</div>
+        <div class="sign-card-type" style="color:#FF1744">interdiction</div>
+        <div class="sign-card-desc">Vitesse maximale autorisee : 50 km/h</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Cercle rouge avec chiffre 50<br>
+          <strong>Couleur :</strong> Fond blanc, bordure rouge, chiffre 50 noir<br>
+          <strong>Sanction :</strong> 135 euros + 1 a 4 points selon depassement<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/bbf16a415cfe.jpg" alt="Limite de vitesse 80 km/h" loading="lazy">
+        <div class="sign-card-name">🔢 Limite de vitesse 80 km/h</div>
+        <div class="sign-card-type" style="color:#FF1744">interdiction</div>
+        <div class="sign-card-desc">Vitesse maximale autorisee : 80 km/h</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Cercle rouge avec chiffre 80<br>
+          <strong>Couleur :</strong> Fond blanc, bordure rouge, chiffre 80 noir<br>
+          <strong>Sanction :</strong> 135 euros + 1 a 4 points selon depassement<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/959043c9a462.jpg" alt="Limite de vitesse 90 km/h" loading="lazy">
+        <div class="sign-card-name">🔢 Limite de vitesse 90 km/h</div>
+        <div class="sign-card-type" style="color:#FF1744">interdiction</div>
+        <div class="sign-card-desc">Vitesse maximale autorisee : 90 km/h</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Cercle rouge avec chiffre 90<br>
+          <strong>Couleur :</strong> Fond blanc, bordure rouge, chiffre 90 noir<br>
+          <strong>Sanction :</strong> 135 euros + 1 a 4 points selon depassement<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/2477e6bf864f.jpeg" alt="Arret et stationnement interdits" loading="lazy">
+        <div class="sign-card-name">🅿️ Arret et stationnement interdits</div>
+        <div class="sign-card-type" style="color:#FF1744">interdiction</div>
+        <div class="sign-card-desc">Arret et stationnement strictement interdits</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Cercle bleu avec barre rouge diagonale<br>
+          <strong>Couleur :</strong> Fond bleu, barre rouge diagonale<br>
+          <strong>Sanction :</strong> Amende forfaitaire (montant variable selon commune)<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/7940548b344a.jpg" alt="Poids lourds interdits" loading="lazy">
+        <div class="sign-card-name">🚛 Poids lourds interdits</div>
+        <div class="sign-card-type" style="color:#FF1744">interdiction</div>
+        <div class="sign-card-desc">Les vehicules de plus de 3.5 tonnes sont interdits</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Cercle rouge avec pictogramme camion<br>
+          <strong>Couleur :</strong> Fond blanc, bordure rouge, camion noir<br>
+          <strong>Sanction :</strong> 135 euros + 3 points<br>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="signs-obligation" class="card" style="margin-bottom:24px">
+    <div class="sign-category-header">
+      <div class="sign-category-icon">🔷</div>
+      <div>
+        <div class="sign-category-title">Panneaux d&#39;obligation</div>
+        <div class="sign-category-desc">Signaux imposant une direction ou une action specifique. Les panneaux d&#39;obligation sont de forme ronde avec un fond bleu et un pictogramme blanc. Ils imposent une conduite obligatoire que le conducteur doit respecter.</div>
+        <div class="sign-category-meta">
+          <span class="sign-meta-tag">Forme : Cercle avec fond bleu</span>
+          <span class="sign-meta-tag">Couleur : Fond bleu, pictogramme ou fleche blancs</span>
+        </div>
+        <div class="tip-box" style="margin-top:10px;margin-bottom:0"><strong>Mémo :</strong> Un cercle BLEU = OBLIGATION. Vous DEVEZ suivre l&#39;instruction indiquee (direction, voie, equipement).</div>
+      </div>
+    </div>
+    <div class="sign-grid">
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/4422ffbc342a.jpg" alt="Obligation tout droit" loading="lazy">
+        <div class="sign-card-name">⬆️ Obligation tout droit</div>
+        <div class="sign-card-type" style="color:#0053A0">obligation</div>
+        <div class="sign-card-desc">Vous devez obligatoirement continuer tout droit</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Cercle bleu avec fleche verticale<br>
+          <strong>Couleur :</strong> Fond bleu, fleche blanche<br>
+          <strong>Sanction :</strong> 135 euros + points selon infraction<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/cf7c58db1f5f.jpg" alt="Obligation de tourner a droite" loading="lazy">
+        <div class="sign-card-name">↪️ Obligation de tourner a droite</div>
+        <div class="sign-card-type" style="color:#0053A0">obligation</div>
+        <div class="sign-card-desc">Direction obligatoire vers la droite</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Cercle bleu avec fleche courbe a droite<br>
+          <strong>Couleur :</strong> Fond bleu, fleche blanche courbee<br>
+          <strong>Sanction :</strong> 135 euros + 3 points<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/fa71804b42bf.jpg" alt="Obligation de tourner a gauche" loading="lazy">
+        <div class="sign-card-name">↩️ Obligation de tourner a gauche</div>
+        <div class="sign-card-type" style="color:#0053A0">obligation</div>
+        <div class="sign-card-desc">Direction obligatoire vers la gauche</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Cercle bleu avec fleche courbe a gauche<br>
+          <strong>Couleur :</strong> Fond bleu, fleche blanche courbee a gauche<br>
+          <strong>Sanction :</strong> 135 euros + 3 points<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/00572387b822.jpg" alt="Piste cyclable obligatoire" loading="lazy">
+        <div class="sign-card-name">🚴 Piste cyclable obligatoire</div>
+        <div class="sign-card-type" style="color:#0053A0">obligation</div>
+        <div class="sign-card-desc">Les cyclistes doivent utiliser cette piste</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Cercle bleu avec velo blanc<br>
+          <strong>Couleur :</strong> Fond bleu, pictogramme velo blanc<br>
+          <strong>Sanction :</strong> 35 euros pour cycliste non-respect<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/a4f3755b8da5.jpg" alt="Circulation obligatoire a sens unique" loading="lazy">
+        <div class="sign-card-name">↔️ Circulation obligatoire a sens unique</div>
+        <div class="sign-card-type" style="color:#0053A0">obligation</div>
+        <div class="sign-card-desc">Tous les vehicules doivent circuler dans le sens indique</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Rectangle bleu avec fleche<br>
+          <strong>Couleur :</strong> Fond bleu, fleche blanche<br>
+          <strong>Sanction :</strong> 135 euros + 3 points<br>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="signs-priorite" class="card" style="margin-bottom:24px">
+    <div class="sign-category-header">
+      <div class="sign-category-icon">🔶</div>
+      <div>
+        <div class="sign-category-title">Panneaux de priorite</div>
+        <div class="sign-category-desc">Signaux definissant les regles de priorite entre usagers de la route. Ils se distinguent par leur forme particuliere (triangle, octogone, losange). La priorite a droite est la regle par defaut en France, sauf signalisation contraire.</div>
+        <div class="sign-category-meta">
+          <span class="sign-meta-tag">Forme : Triangle (cedeZ), octogone (STOP), losange (route prioritaire)</span>
+          <span class="sign-meta-tag">Couleur : Rouge, jaune, blanc selon le type</span>
+        </div>
+        <div class="tip-box" style="margin-top:10px;margin-bottom:0"><strong>Mémo :</strong> Priorite a droite = REGLE PAR DEFAUT. STOP = ARRET OBLIGATOIRE. CedeZ = ralentir mais pas obligé de s&#39;arreter.</div>
+      </div>
+    </div>
+    <div class="sign-grid">
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/fb79cb754486.jpg" alt="Cedez le passage" loading="lazy">
+        <div class="sign-card-name">🔻 Cedez le passage</div>
+        <div class="sign-card-type" style="color:#FFCC00">priorite</div>
+        <div class="sign-card-desc">Vous devez ceder le passage aux vehicules sur la route croisee</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Triangle inversé, pointe en bas<br>
+          <strong>Couleur :</strong> Fond blanc, bordure rouge large<br>
+          <strong>Sanction :</strong> 135 euros + 4 points<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/aec48a51612a.jpg" alt="STOP — Arret obligatoire" loading="lazy">
+        <div class="sign-card-name">🛑 STOP — Arret obligatoire</div>
+        <div class="sign-card-type" style="color:#FF1744">priorite</div>
+        <div class="sign-card-desc">Arret complet obligatoire avant de s&#39;engager</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Octogone rouge<br>
+          <strong>Couleur :</strong> Fond rouge, inscription STOP blanche<br>
+          <strong>Sanction :</strong> 135 euros + 4 points<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/069de88026d8.jpg" alt="Route prioritaire" loading="lazy">
+        <div class="sign-card-name">◆ Route prioritaire</div>
+        <div class="sign-card-type" style="color:#FFCC00">priorite</div>
+        <div class="sign-card-desc">Vous circulez sur une route prioritaire</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Losange<br>
+          <strong>Couleur :</strong> Fond jaune, bordure blanche<br>
+          <strong>Sanction :</strong> Non-applicable (indication)<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/6bf37db2976d.jpg" alt="Fin de route prioritaire" loading="lazy">
+        <div class="sign-card-name">◇ Fin de route prioritaire</div>
+        <div class="sign-card-type" style="color:#FFCC00">priorite</div>
+        <div class="sign-card-desc">La priorite prend fin a partir de ce panneau</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Losange barre de lignes noires<br>
+          <strong>Couleur :</strong> Fond jaune, bordure blanche, barres noires<br>
+          <strong>Sanction :</strong> Non-applicable (indication)<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/e97c403a80eb.jpg" alt="Carrefour a sens giratoire" loading="lazy">
+        <div class="sign-card-name">🔄 Carrefour a sens giratoire</div>
+        <div class="sign-card-type" style="color:#0053A0">priorite</div>
+        <div class="sign-card-desc">Indique un rond-point ou la priorite est a l&#39;interieur</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Triangle bleu avec fleches circulaires<br>
+          <strong>Couleur :</strong> Fond bleu, fleches blanches<br>
+          <strong>Sanction :</strong> 135 euros + 4 points si non-respect priorite<br>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="signs-indication" class="card" style="margin-bottom:24px">
+    <div class="sign-category-header">
+      <div class="sign-category-icon">ℹ️</div>
+      <div>
+        <div class="sign-category-title">Panneaux d&#39;indication</div>
+        <div class="sign-category-desc">Signaux fournissant des informations utiles aux conducteurs. Ils sont generalement de forme rectangulaire avec des bordures de differentes couleurs selon le type d&#39;information (bleue, verte, blanche).</div>
+        <div class="sign-category-meta">
+          <span class="sign-meta-tag">Forme : Rectangle (bleu, vert ou blanc selon le type)</span>
+          <span class="sign-meta-tag">Couleur : Fond bleu, vert ou blanc</span>
+        </div>
+        <div class="tip-box" style="margin-top:10px;margin-bottom:0"><strong>Mémo :</strong> Les panneaux rectangulaires INFORMENT : parking (bleu), zone 30 (vert), autoroute (bleu). Ils ne sont PAS obligatoires sauf exceptions.</div>
+      </div>
+    </div>
+    <div class="sign-grid">
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/92db641a2f49.jpg" alt="Parking" loading="lazy">
+        <div class="sign-card-name">🅿️ Parking</div>
+        <div class="sign-card-type" style="color:#0053A0">indication</div>
+        <div class="sign-card-desc">Indique un emplacement de stationnement</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Rectangle bleu avec P blanc<br>
+          <strong>Couleur :</strong> Fond bleu, lettre P blanche<br>
+          <strong>Sanction :</strong> Stationnement geneant = amende + mise en fourriere<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/81fb4f39ecb2.jpg" alt="Zone 30" loading="lazy">
+        <div class="sign-card-name">🏫 Zone 30</div>
+        <div class="sign-card-type" style="color:#00E676">indication</div>
+        <div class="sign-card-desc">Zone a vitesse limitee a 30 km/h</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Rectangle blanc bordure verte<br>
+          <strong>Couleur :</strong> Fond blanc, bordure verte, chiffre 30 noir<br>
+          <strong>Sanction :</strong> 135 euros + points selon depassement<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/12f9d54fa2d8.jpg" alt="Fin de zone 30" loading="lazy">
+        <div class="sign-card-name">🏁 Fin de zone 30</div>
+        <div class="sign-card-type" style="color:#9CA3AF">indication</div>
+        <div class="sign-card-desc">Sortie de la zone a vitesse limitee a 30 km/h</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Rectangle blanc bordure grise<br>
+          <strong>Couleur :</strong> Fond blanc, bordure grise, chiffre 30 noir raye<br>
+          <strong>Sanction :</strong> Non-applicable (indication)<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/e5492b2898d8.jpeg" alt="Debut d&#39;autoroute" loading="lazy">
+        <div class="sign-card-name">🛣️ Debut d&#39;autoroute</div>
+        <div class="sign-card-type" style="color:#0053A0">indication</div>
+        <div class="sign-card-desc">Debut d&#39;une section d&#39;autoroute</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Rectangle bleu avec deux ponts<br>
+          <strong>Couleur :</strong> Fond bleu, pictogramme ponts blancs<br>
+          <strong>Sanction :</strong> Demi-tour sur autoroute = 135 euros + 3 points + possible suspension<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/cccf2f1e146c.jpg" alt="Fin d&#39;autoroute" loading="lazy">
+        <div class="sign-card-name">🛑 Fin d&#39;autoroute</div>
+        <div class="sign-card-type" style="color:#0053A0">indication</div>
+        <div class="sign-card-desc">Fin de la section d&#39;autoroute</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Rectangle barré d&#39;une croix rouge<br>
+          <strong>Couleur :</strong> Fond bleu, barres rouges<br>
+          <strong>Sanction :</strong> Non-applicable (indication)<br>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="signs-direction" class="card" style="margin-bottom:24px">
+    <div class="sign-category-header">
+      <div class="sign-category-icon">🗺️</div>
+      <div>
+        <div class="sign-category-title">Panneaux de direction</div>
+        <div class="sign-category-desc">Signalisation de direction et d&#39;orientation pour guider les conducteurs vers leur destination. Ils sont de forme rectangulaire et utilisent differentes couleurs selon le type de route.</div>
+        <div class="sign-category-meta">
+          <span class="sign-meta-tag">Forme : Panneau rectangulaire (blanc, vert, bleu, jaune)</span>
+          <span class="sign-meta-tag">Couleur : Blanc (routes), vert (autoroutes), bleu (agglomeration), jaune (autoroutes)</span>
+        </div>
+        <div class="tip-box" style="margin-top:10px;margin-bottom:0"><strong>Mémo :</strong> BLANC = routes normales. VERT = autoroutes. BLEU = villes. JAUNE = echangeurs d&#39;autoroutes.</div>
+      </div>
+    </div>
+    <div class="sign-grid">
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/d671fa4ae885.jpg" alt="Pre-signalisation" loading="lazy">
+        <div class="sign-card-name">📋 Pre-signalisation</div>
+        <div class="sign-card-type" style="color:#00E676">direction</div>
+        <div class="sign-card-desc">Annonce les directions au prochain carrefour</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Rectangle<br>
+          <strong>Couleur :</strong> Fond blanc ou vert selon contexte<br>
+          <strong>Sanction :</strong> Non-applicable (indication)<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/fbffa0545cce.jpg" alt="Panneau de position" loading="lazy">
+        <div class="sign-card-name">📍 Panneau de position</div>
+        <div class="sign-card-type" style="color:#9CA3AF">direction</div>
+        <div class="sign-card-desc">Confirme la direction prise apres le carrefour</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Rectangle de position<br>
+          <strong>Couleur :</strong> Fond blanc ou vert, texte noir ou blanc<br>
+          <strong>Sanction :</strong> Non-applicable (indication)<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/2ef0c568d196.jpg" alt="Confirmation d&#39;itineraire" loading="lazy">
+        <div class="sign-card-name">🛤️ Confirmation d&#39;itineraire</div>
+        <div class="sign-card-type" style="color:#9CA3AF">direction</div>
+        <div class="sign-card-desc">Indique les distances vers les villes desservies</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Rectangle bordure noire<br>
+          <strong>Couleur :</strong> Fond blanc, bordure noire, texte noir<br>
+          <strong>Sanction :</strong> Non-applicable (indication)<br>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="signs-feux" class="card" style="margin-bottom:24px">
+    <div class="sign-category-header">
+      <div class="sign-category-icon">🚦</div>
+      <div>
+        <div class="sign-category-title">Feux tricolores</div>
+        <div class="sign-category-desc">La signalisation lumineuse regulate la circulation aux carrefours et aux passages pietons. Les feux tricolores (rouge, orange, vert) s&#39;imposent a tous les conducteurs. Leur non-respect constitue une infraction grave.</div>
+        <div class="sign-category-meta">
+          <span class="sign-meta-tag">Forme : Circulaire, 3 feux (rouge/orange/vert)</span>
+          <span class="sign-meta-tag">Couleur : Rouge = arret, Orange = attention, Vert = passage</span>
+        </div>
+        <div class="tip-box" style="margin-top:10px;margin-bottom:0"><strong>Mémo :</strong> ROUGE = ARRETER. ORANGE FIXE = S&#39;arreter si possible. ORANGE CLIGNOTANT = ralentir. VERT = passer en verifiant.</div>
+      </div>
+    </div>
+    <div class="sign-grid">
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/851824d9d6ae.jpg" alt="Feu rouge — Arret obligatoire" loading="lazy">
+        <div class="sign-card-name">🔴 Feu rouge — Arret obligatoire</div>
+        <div class="sign-card-type" style="color:#FF1744">feux</div>
+        <div class="sign-card-desc">Arret obligatoire devant le feu rouge</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Cercle rouge lumineux<br>
+          <strong>Couleur :</strong> Rouge fixe ou clignotant<br>
+          <strong>Sanction :</strong> 135 euros + 4 points (délit)<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/b643838138b7.jpg" alt="Feu orange fixe" loading="lazy">
+        <div class="sign-card-name">🟠 Feu orange fixe</div>
+        <div class="sign-card-type" style="color:#FF9800">feux</div>
+        <div class="sign-card-desc">Avertissement avant le passage au rouge</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Cercle orange lumineux fixe<br>
+          <strong>Couleur :</strong> Orange fixe<br>
+          <strong>Sanction :</strong> 135 euros + 4 points si arret etait possible<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/57ce17ee592b.jpg" alt="Feu vert — Passage autorise" loading="lazy">
+        <div class="sign-card-name">🟢 Feu vert — Passage autorise</div>
+        <div class="sign-card-type" style="color:#00E676">feux</div>
+        <div class="sign-card-desc">Vous pouvez poursuivre votre route</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Cercle vert lumineux<br>
+          <strong>Couleur :</strong> Vert fixe<br>
+          <strong>Sanction :</strong> Non-applicable (autorisation)<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/851824d9d6ae.jpg" alt="Feu orange clignotant" loading="lazy">
+        <div class="sign-card-name">🟠 Feu orange clignotant</div>
+        <div class="sign-card-type" style="color:#FF9800">feux</div>
+        <div class="sign-card-desc">Ralentissez et traversez avec prudence</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Cercle orange clignotant<br>
+          <strong>Couleur :</strong> Orange clignotant<br>
+          <strong>Sanction :</strong> Non-respect prudence = mise en danger possible<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/851824d9d6ae.jpg" alt="Feu rouge clignotant" loading="lazy">
+        <div class="sign-card-name">🔴 Feu rouge clignotant</div>
+        <div class="sign-card-type" style="color:#FF1744">feux</div>
+        <div class="sign-card-desc">Arret obligatoire, croisez avec prudence</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Cercle rouge clignotant<br>
+          <strong>Couleur :</strong> Rouge clignotant<br>
+          <strong>Sanction :</strong> 135 euros + 4 points<br>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="signs-marquage" class="card" style="margin-bottom:24px">
+    <div class="sign-category-header">
+      <div class="sign-category-icon">📏</div>
+      <div>
+        <div class="sign-category-title">Marquage au sol</div>
+        <div class="sign-category-desc">Les marquages au sol completent la signalisation verticale et s&#39;imposent aux conducteurs. Les lignes blanches, jaunes et les symboles peints sur la chaussee ont valeur reglementaire. Leur non-respect est sanctionne au meme titre que les panneaux.</div>
+        <div class="sign-category-meta">
+          <span class="sign-meta-tag">Forme : Lignes continues, discontinues, symboles peints</span>
+          <span class="sign-meta-tag">Couleur : Blanc (reglementation), Jaune (délimitation, travaux)</span>
+        </div>
+        <div class="tip-box" style="margin-top:10px;margin-bottom:0"><strong>Mémo :</strong> CONTINUE = INTERDIT de franchir (ou dangereux). DISCONTINUE = franchissement autorise. CROISEE = le depassement est interdit.</div>
+      </div>
+    </div>
+    <div class="sign-grid">
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/94ee00ddc279.jpg" alt="Ligne continue blanche" loading="lazy">
+        <div class="sign-card-name">➖ Ligne continue blanche</div>
+        <div class="sign-card-type" style="color:#FFFFFF">marquage</div>
+        <div class="sign-card-desc">Interdiction de franchir ou de depasser</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Ligne blanche continue<br>
+          <strong>Couleur :</strong> Blanc continu<br>
+          <strong>Sanction :</strong> 135 euros + 3 points si franchissement<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/7c02842079b6.jpg" alt="Ligne discontinue blanche" loading="lazy">
+        <div class="sign-card-name">dash Ligne discontinue blanche</div>
+        <div class="sign-card-type" style="color:#FFFFFF">marquage</div>
+        <div class="sign-card-desc">Franchissement et depassement autorises</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Ligne blanche discontinue (tirets)<br>
+          <strong>Couleur :</strong> Blanc discontinu<br>
+          <strong>Sanction :</strong> Non-applicable (autorisation)<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/94ee00ddc279.jpg" alt="Ligne continue de rive" loading="lazy">
+        <div class="sign-card-name">│ Ligne continue de rive</div>
+        <div class="sign-card-type" style="color:#FFFFFF">marquage</div>
+        <div class="sign-card-desc">Delimite la chaussee de l&#39;accotement</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Ligne continue en bord de chaussee<br>
+          <strong>Couleur :</strong> Blanc continu<br>
+          <strong>Sanction :</strong> 135 euros si franchissement<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/b4a5493010d3.jpg" alt="Passage pieton" loading="lazy">
+        <div class="sign-card-name">🚶 Passage pieton</div>
+        <div class="sign-card-type" style="color:#FFFFFF">marquage</div>
+        <div class="sign-card-desc">Zone de traversee pour les pietons</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Bandes blanches larges transversales<br>
+          <strong>Couleur :</strong> Blanc (bandes larges)<br>
+          <strong>Sanction :</strong> 135 euros + 6 points si non-respect priorite pieton<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/94ee00ddc279.jpg" alt="Ligne d&#39;arret (STOP)" loading="lazy">
+        <div class="sign-card-name">⏹️ Ligne d&#39;arret (STOP)</div>
+        <div class="sign-card-type" style="color:#FFFFFF">marquage</div>
+        <div class="sign-card-desc">Ligne d&#39;arret associee au panneau STOP ou au feu rouge</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Ligne continue transversale<br>
+          <strong>Couleur :</strong> Blanc continu<br>
+          <strong>Sanction :</strong> 135 euros + 4 points (feu) ou + 4 points (STOP)<br>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="signs-temporaire" class="card" style="margin-bottom:24px">
+    <div class="sign-category-header">
+      <div class="sign-category-icon">🚧</div>
+      <div>
+        <div class="sign-category-title">Signalisation temporaire</div>
+        <div class="sign-category-desc">Panneaux de chantier et de danger temporaire. Ils sont de fond jaune au lieu de blanc/bleu pour les panneaux definitifs. Ils s&#39;imposent aux conducteurs avec la meme force que la signalisation permanente.</div>
+        <div class="sign-category-meta">
+          <span class="sign-meta-tag">Forme : Triangle ou rectangle a fond jaune</span>
+          <span class="sign-meta-tag">Couleur : Fond jaune, bordure rouge (danger) ou bordure noire (indication)</span>
+        </div>
+        <div class="tip-box" style="margin-top:10px;margin-bottom:0"><strong>Mémo :</strong> FOND JAUNE = TEMPORAIRE (chantier, travaux). Les memes regles que les panneaux permanents, mais le fond est jaune pour les identifier.</div>
+      </div>
+    </div>
+    <div class="sign-grid">
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/accaeee056ea.jpg" alt="Danger temporaire — Travaux" loading="lazy">
+        <div class="sign-card-name">⚠️ Danger temporaire — Travaux</div>
+        <div class="sign-card-type" style="color:#FF9800">temporaire</div>
+        <div class="sign-card-desc">Signale un chantier ou des travaux sur la route</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Triangle jaune avec bordure rouge<br>
+          <strong>Couleur :</strong> Fond jaune, bordure rouge<br>
+          <strong>Sanction :</strong> Non-respect = mise en danger (meme sanctions que danger permanent)<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/9b7577c09b89.jpg" alt="Direction obligatoire temporaire" loading="lazy">
+        <div class="sign-card-name">↪️ Direction obligatoire temporaire</div>
+        <div class="sign-card-type" style="color:#FF9800">temporaire</div>
+        <div class="sign-card-desc">Deviation obligatoire en raison de travaux</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Rectangle jaune avec fleches<br>
+          <strong>Couleur :</strong> Fond jaune, fleches noires<br>
+          <strong>Sanction :</strong> 135 euros + points selon infraction<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/855306e1afcc.jpg" alt="Balise de chantier" loading="lazy">
+        <div class="sign-card-name">🔶 Balise de chantier</div>
+        <div class="sign-card-type" style="color:#FF9800">temporaire</div>
+        <div class="sign-card-desc">Balise mobile signalant un obstacle ou un chantier</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Balise jaune/rouge cylindrique<br>
+          <strong>Couleur :</strong> Jaune et rouge a bandes reflectantes<br>
+          <strong>Sanction :</strong> Circulation dans zone interdite = amende + mise en danger<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/accaeee056ea.jpg" alt="Panneau FIN de chantier" loading="lazy">
+        <div class="sign-card-name">✅ Panneau FIN de chantier</div>
+        <div class="sign-card-type" style="color:#FF9800">temporaire</div>
+        <div class="sign-card-desc">Signale la fin de la zone de chantier et le retour a la normale</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Rond jaune avec barres noires diagonales<br>
+          <strong>Couleur :</strong> Fond jaune, barres noires<br>
+          <strong>Sanction :</strong> Non-applicable (indication de fin)<br>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="signs-balise" class="card" style="margin-bottom:24px">
+    <div class="sign-category-header">
+      <div class="sign-category-icon">🔍</div>
+      <div>
+        <div class="sign-category-title">Balises et equipements</div>
+        <div class="sign-category-desc">Les balises et equipements de signalisation complètent les panneaux pour assurer la securite des usagers. Elles comprennent les balises de guidage, les passages a niveau et les dispositifs de securite.</div>
+        <div class="sign-category-meta">
+          <span class="sign-meta-tag">Forme : Formes variees (disque, rectangle, cylindre)</span>
+          <span class="sign-meta-tag">Couleur : Blanc, rouge, jaune selon le type</span>
+        </div>
+        <div class="tip-box" style="margin-top:10px;margin-bottom:0"><strong>Mémo :</strong> Les balises GUIDENT (marges de route, passages a niveau). Elles sont complementaires aux panneaux et MARQUAGES.</div>
+      </div>
+    </div>
+    <div class="sign-grid">
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/59632026db32.jpg" alt="Passage a niveau avec barriere" loading="lazy">
+        <div class="sign-card-name">🚂 Passage a niveau avec barriere</div>
+        <div class="sign-card-type" style="color:#FF1744">balise</div>
+        <div class="sign-card-desc">Passage a niveau equipe de barriere automatique</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Carré rouge avec croix blanche<br>
+          <strong>Couleur :</strong> Fond rouge, croix blanche<br>
+          <strong>Sanction :</strong> 3 ans prison + 4 points si arret non respecte avec danger<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/855306e1afcc.jpg" alt="Balise de guidage (reflecteur)" loading="lazy">
+        <div class="sign-card-name">💡 Balise de guidage (reflecteur)</div>
+        <div class="sign-card-type" style="color:#00E676">balise</div>
+        <div class="sign-card-desc">Disque reflecteur en bord de route pour le guidage nocturne</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Rectangle ou disque reflecteur<br>
+          <strong>Couleur :</strong> Blanc (droite) ou rouge (gauche), reflecteur<br>
+          <strong>Sanction :</strong> Non-applicable (equipement de guidage)<br>
+        </div>
+      </div>
+
+      <div class="sign-card">
+        <img class="sign-card-img" src="https://sfile.chatglm.cn/images-ppt/855306e1afcc.jpg" alt="Gabarit de hauteur" loading="lazy">
+        <div class="sign-card-name">📐 Gabarit de hauteur</div>
+        <div class="sign-card-type" style="color:#00E676">balise</div>
+        <div class="sign-card-desc">Indique la hauteur maximale de passage sous un obstacle</div>
+        <div class="sign-detail">
+          <strong>Forme :</strong> Rectangle avec indication de hauteur<br>
+          <strong>Couleur :</strong> Fond blanc, bordure rouge, chiffre noir<br>
+          <strong>Sanction :</strong> Responsabilite civile et penale en cas de dommage<br>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="vehicle" class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(255,204,0,0.1)">🔍</div>
+    <div>
+      <div class="section-title">Autour du Véhicule — Vérifications</div>
+      <div class="section-desc">Vérifications techniques complètes : extérieur, intérieur et sécurité enfants</div>
+    </div>
+    <div class="section-badge" style="background:rgba(255,204,0,0.1);color:var(--yellow)">4 groupes</div>
+  </div>
+
+  <div class="check-group">
+    <div class="check-group-title">🔍 Verification Exterieure Avant</div>
+
+    <div class="check-zone">
+      <div class="check-zone-title">Pneumatiques avant</div>
+      <ul style="list-style:none">
+        <li class="check-item">Etat d&#39;usure des pneus (témoin d&#39;usure visible)</li>
+        <li class="check-item">Pression des pneus (consultable sur l&#39;étiquette portière)</li>
+        <li class="check-item">Absence de déchirures, hernies ou crevaison</li>
+        <li class="check-item">État de la jante (fissures, déformations)</li>
+      </ul>
+      <div class="check-tip"><strong>💡 Conseil :</strong> Un pneu sous-gonflé augmente la consommation et le risque d&#39;éclatement. Un pneu usé (profondeur &lt; 1.6mm) est interdit et vous expose à une amende de 135€ et un retrait de 1 point sur le permis.</div>
+    </div>
+
+    <div class="check-zone">
+      <div class="check-zone-title">Feux avant</div>
+      <ul style="list-style:none">
+        <li class="check-item">Feux de croisement (codes) fonctionnels et bien réglés</li>
+        <li class="check-item">Feux de route (pleins phares) opérationnels</li>
+        <li class="check-item">Feux de position (veilleuses) allumés</li>
+        <li class="check-item">Clignotants avant gauche et droit</li>
+        <li class="check-item">Feux antibrouillard avant (si équipé)</li>
+      </ul>
+      <div class="check-tip"><strong>💡 Conseil :</strong> Un phare défectueux est passible d&#39;une amende de 135€. Pensez à vérifier vos feux régulièrement, surtout en hiver.</div>
+    </div>
+
+    <div class="check-zone">
+      <div class="check-zone-title">Plaques d&#39;immatriculation</div>
+      <ul style="list-style:none">
+        <li class="check-item">Plaque avant conforme (format AA-123-BB)</li>
+        <li class="check-item">Lisibilité et propreté de la plaque</li>
+        <li class="check-item">Fixation solide, pas de vibration</li>
+      </ul>
+      <div class="check-tip"><strong>💡 Conseil :</strong> Une plaque illisible est passible d&#39;une amende allant jusqu&#39;à 135€. Les plaques doivent porter le logo de la région.</div>
+    </div>
+
+    <div class="check-zone">
+      <div class="check-zone-title">Pare-brise et balais</div>
+      <ul style="list-style:none">
+        <li class="check-item">Absence de fissures ou d&#39;impact sur le pare-brise</li>
+        <li class="check-item">Balais d&#39;essuie-glace en bon état (caoutchouc non craquelé)</li>
+        <li class="check-item">Lave-glace fonctionnel avec liquide suffisant</li>
+      </ul>
+      <div class="check-tip"><strong>💡 Conseil :</strong> Un pare-brise fissuré dans le champ de vision du conducteur peut entraîner un refus de contrôle technique et un risque de verbalisation.</div>
+    </div>
+
+    <div class="check-zone">
+      <div class="check-zone-title">Rétroviseurs extérieurs</div>
+      <ul style="list-style:none">
+        <li class="check-item">Rétroviseur gauche présent et intact</li>
+        <li class="check-item">Rétroviseur droit présent et intact (obligatoire si remorque)</li>
+        <li class="check-item">Miroirs non fissurés, réglables</li>
+      </ul>
+      <div class="check-tip"><strong>💡 Conseil :</strong> La conduite sans rétroviseur est une infraction passible d&#39;une amende de 68€.</div>
+    </div>
+  </div>
+
+  <div class="check-group">
+    <div class="check-group-title">🏁 Verification Exterieure Arriere</div>
+
+    <div class="check-zone">
+      <div class="check-zone-title">Pneumatiques arrière</div>
+      <ul style="list-style:none">
+        <li class="check-item">État d&#39;usure des pneus identique à l&#39;avant</li>
+        <li class="check-item">Pression correcte</li>
+        <li class="check-item">Absence de corps étrangers (clous, cailloux)</li>
+        <li class="check-item">Profondeur des sculptures suffisante</li>
+      </ul>
+      <div class="check-tip"><strong>💡 Conseil :</strong> Les pneus arrière transmettent la motricité (sur propulsion) et assurent le freinage. Leur état est donc tout aussi critique que les pneus avant.</div>
+    </div>
+
+    <div class="check-zone">
+      <div class="check-zone-title">Feux arrière</div>
+      <ul style="list-style:none">
+        <li class="check-item">Feux stop (2 min. + feu central) fonctionnels</li>
+        <li class="check-item">Feux de position arrière</li>
+        <li class="check-item">Clignotants arrière gauche et droit</li>
+        <li class="check-item">Feux de recul</li>
+        <li class="check-item">Catadioptres (réflecteurs) arrière rouges</li>
+      </ul>
+      <div class="check-tip"><strong>💡 Conseil :</strong> Vérifiez vos feux stop en appuyant sur la pédale pendant qu&#39;une personne regarde à l&#39;arrière. Un feu stop défectueux est particulièrement dangereux.</div>
+    </div>
+
+    <div class="check-zone">
+      <div class="check-zone-title">Plaque arrière</div>
+      <ul style="list-style:none">
+        <li class="check-item">Plaque arrière conforme et lisible</li>
+        <li class="check-item">Éclairage de la plaque fonctionnel</li>
+        <li class="check-item">Fixation correcte</li>
+      </ul>
+      <div class="check-tip"><strong>💡 Conseil :</strong> L&#39;éclairage de la plaque est obligatoire la nuit.</div>
+    </div>
+
+    <div class="check-zone">
+      <div class="check-zone-title">Échappement</div>
+      <ul style="list-style:none">
+        <li class="check-item">Absence de fuites visibles</li>
+        <li class="check-item">Silencieux non percé</li>
+        <li class="check-item">Fixation solide</li>
+        <li class="check-item">Niveau sonore conforme</li>
+      </ul>
+      <div class="check-tip"><strong>💡 Conseil :</strong> Un échappement défectueux peut entraîner un rejet de gaz toxiques dans l&#39;habitacle et un refus au contrôle technique.</div>
+    </div>
+
+    <div class="check-zone">
+      <div class="check-zone-title">Structures et fixations</div>
+      <ul style="list-style:none">
+        <li class="check-item">Pas de rouille perforante sur la carrosserie</li>
+        <li class="check-item">Portières fermant correctement</li>
+        <li class="check-item">Capot et coffre verrouillables</li>
+        <li class="check-item">Absence de fuite d&#39;huile visible sous le véhicule</li>
+      </ul>
+      <div class="check-tip"><strong>💡 Conseil :</strong> Toute fuite d&#39;huile sous le véhicule doit être signalée et réparée rapidement.</div>
+    </div>
+  </div>
+
+  <div class="check-group">
+    <div class="check-group-title">💺 Verification Interieure</div>
+
+    <div class="check-zone">
+      <div class="check-zone-title">Ceintures de sécurité</div>
+      <ul style="list-style:none">
+        <li class="check-item">Ceintures avant fonctionnelles (enroulement et blocage)</li>
+        <li class="check-item">Ceintures arrière fonctionnelles</li>
+        <li class="check-item">Pas de déchirure ni d&#39;usure excessive</li>
+        <li class="check-item">Sangles défilant correctement</li>
+      </ul>
+      <div class="check-tip"><strong>💡 Conseil :</strong> Le port de la ceinture est obligatoire pour tous les occupants. Oublier de la porter vous expose à une amende de 135€ et un retrait de 3 points.</div>
+    </div>
+
+    <div class="check-zone">
+      <div class="check-zone-title">Tableau de bord et commandes</div>
+      <ul style="list-style:none">
+        <li class="check-item">Compteur de vitesse fonctionnel</li>
+        <li class="check-item">Jauge de carburant</li>
+        <li class="check-item">Indicateur de température du moteur</li>
+        <li class="check-item">Témoin de pression d&#39;huile</li>
+        <li class="check-item">Témoins d&#39;alerte allumés au contact (feu stop, airbag, batterie)</li>
+      </ul>
+      <div class="check-tip"><strong>💡 Conseil :</strong> Les voyants d&#39;alerte du tableau de bord sont des indicateurs essentiels. Un voyant rouge allumé en roulant impose un arrêt immédiat.</div>
+    </div>
+
+    <div class="check-zone">
+      <div class="check-zone-title">Vitres et rétroviseur intérieur</div>
+      <ul style="list-style:none">
+        <li class="check-item">Vitres propres et sans dommages</li>
+        <li class="check-item">Lève-vitres fonctionnels (manuels ou électriques)</li>
+        <li class="check-item">Rétroviseur intérieur réglable et intact</li>
+      </ul>
+      <div class="check-tip"><strong>💡 Conseil :</strong> Un pare-brise sale ou embué réduit considérablement la visibilité, surtout la nuit ou par temps de pluie.</div>
+    </div>
+
+    <div class="check-zone">
+      <div class="check-zone-title">Éclairage intérieur et klaxon</div>
+      <ul style="list-style:none">
+        <li class="check-item">Plafonnier fonctionnel</li>
+        <li class="check-item">Klaxon fonctionnel et audible</li>
+        <li class="check-item">Ventilation/climatisation en état</li>
+      </ul>
+      <div class="check-tip"><strong>💡 Conseil :</strong> Le klaxon doit être audible à au moins 50 mètres.</div>
+    </div>
+
+    <div class="check-zone">
+      <div class="check-zone-title">Documents obligatoires</div>
+      <ul style="list-style:none">
+        <li class="check-item">Permis de conduire valide</li>
+        <li class="check-item">Carte grise (certificat d&#39;immatriculation)</li>
+        <li class="check-item">Assurance voiture (attestation d&#39;assurance à jour)</li>
+        <li class="check-item">Contrôle technique en cours de validité (véhicule de + de 4 ans)</li>
+      </ul>
+      <div class="check-tip"><strong>💡 Conseil :</strong> L&#39;absence de ces documents vous expose à une amende pouvant aller jusqu&#39;à plusieurs centaines d&#39;euros et l&#39;immobilisation du véhicule.</div>
+    </div>
+  </div>
+
+  <div class="check-group">
+    <div class="check-group-title">👶 Securite pour Enfants</div>
+
+    <div class="check-zone">
+      <div class="check-zone-title">Sièges auto</div>
+      <ul style="list-style:none">
+        <li class="check-item">Siège adapté à l&#39;âge et au poids de l&#39;enfant</li>
+        <li class="check-item">Installation conforme au manuel du constructeur</li>
+        <li class="check-item">Système ISOFIX ou ceinture correctement utilisés</li>
+        <li class="check-item">Siège orienté dos à la route jusqu&#39;à 2 ans (recommandé)</li>
+        <li class="check-item">Absence de signes d&#39;usure ou de déchirures</li>
+      </ul>
+      <div class="check-tip"><strong>💡 Conseil :</strong> Les enfants de moins de 10 ans doivent être installés à l&#39;arrière avec un dispositif de retenue homologué adapté à leur morphologie.</div>
+    </div>
+
+    <div class="check-zone">
+      <div class="check-zone-title">Dispositifs de retenue</div>
+      <ul style="list-style:none">
+        <li class="check-item">Coussin rehausseur pour enfants de 15 à 25 kg</li>
+        <li class="check-item">Harnais 5 points pour les sièges groupe 0/1</li>
+        <li class="check-item">Guide-ceinture intégré pour les rehausseurs</li>
+        <li class="check-item">Fixation anti-rebond vérifiée</li>
+      </ul>
+      <div class="check-tip"><strong>💡 Conseil :</strong> Un enfant mal attaché ou sans dispositif adapté peut être éjecté du véhicule même à basse vitesse (30 km/h).</div>
+    </div>
+
+    <div class="check-zone">
+      <div class="check-zone-title">Airbag et enfants</div>
+      <ul style="list-style:none">
+        <li class="check-item">Désactivation de l&#39;airbag passager si siège dos à la route</li>
+        <li class="check-item">Témoin de désactivation d&#39;airbag allumé si nécessaire</li>
+        <li class="check-item">Distance sécurité entre l&#39;enfant et l&#39;airbag</li>
+      </ul>
+      <div class="check-tip"><strong>💡 Conseil :</strong> Un airbag qui se déploie face à un siège dos à la route est mortel pour le bébé. Vérifiez toujours la position de votre airbag.</div>
+    </div>
+  </div>
+</div>
+
+<div id="tips" class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(0,230,118,0.1)">💡</div>
+    <div>
+      <div class="section-title">Conseils pour l'Examen du Code</div>
+      <div class="section-desc">Stratégies et astuces pour maximiser vos chances de réussite</div>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3 style="color:var(--yellow);font-size:15px;margin-bottom:12px">🎯 Stratégie de l'examen</h3>
+      <ul style="list-style:none;color:var(--text2);font-size:13px;line-height:2">
+        <li>✔ Répondez aux 40 questions en moins de 30 minutes</li>
+        <li>✔ Il faut au minimum 35 bonnes réponses pour réussir (soit au maximum 5 fautes)</li>
+        <li>✔ Ne passez pas trop de temps sur une question difficile</li>
+        <li>✔ Lisez attentivement chaque question avant de répondre</li>
+        <li>✔ Éliminez les réponses manifestement fausses</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--green);font-size:15px;margin-bottom:12px">⏱ Gestion du temps</h3>
+      <ul style="list-style:none;color:var(--text2);font-size:13px;line-height:2">
+        <li>✔ Temps moyen par question : 45 secondes</li>
+        <li>✔ Lisez la question en 10 secondes maximum</li>
+        <li>✔ Regardez l'image si présente (attention aux détails)</li>
+        <li>✔ Si vous hésitez, marquez votre instinct et passez</li>
+        <li>✔ Réservez les 5 dernières minutes pour vérifier</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--red);font-size:15px;margin-bottom:12px">⚠️ Erreurs fréquentes à éviter</h3>
+      <ul style="list-style:none;color:var(--text2);font-size:13px;line-height:2">
+        <li>✗ Confondre vitesse en agglomération (50 km/h) et hors agglomération (80/90 km/h)</li>
+        <li>✗ Méconnaître les priorités dans les carrefours</li>
+        <li>✗ Ignorer les distances de sécurité (2 secondes minimum)</li>
+        <li>✗ Oublier les taux d'alcool (0.5 g/L sang ou 0.25 g/L air)</li>
+        <li>✗ Mémoriser les panneaux sans comprendre leur signification</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--blue);font-size:15px;margin-bottom:12px">📊 Thèmes à maîtriser</h3>
+      <ul style="list-style:none;color:var(--text2);font-size:13px;line-height:2">
+        <li>🔹 Signalisation (panneaux, feux, marquages)</li>
+        <li>🔹 Priorités de passage</li>
+        <li>🔹 Vitesses limites selon le type de route</li>
+        <li>🔹 Alcool, stupéfiants et sanctions</li>
+        <li>🔹 Stationnement et arrêt</li>
+        <li>🔹 Vérifications techniques du véhicule</li>
+        <li>🔹 Documents et assurances obligatoires</li>
+        <li>🔹 Conduite sécuritaire et distances</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px;background:rgba(0,83,160,0.05);border-color:rgba(0,83,160,0.15)">
+    <h3 style="color:var(--blue);font-size:15px;margin-bottom:12px">📋 Taux d'alcool — Tableau récapitulatif</h3>
+    <table style="width:100%;border-collapse:collapse;font-size:13px;color:var(--text2)">
+      <thead>
+        <tr style="border-bottom:1px solid var(--border)">
+          <th style="padding:10px;text-align:left;color:var(--yellow);font-size:12px;text-transform:uppercase;letter-spacing:0.5px">Catégorie</th>
+          <th style="padding:10px;text-align:left;color:var(--yellow);font-size:12px;text-transform:uppercase;letter-spacing:0.5px">Taux max (sang)</th>
+          <th style="padding:10px;text-align:left;color:var(--yellow);font-size:12px;text-transform:uppercase;letter-spacing:0.5px">Sanction</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--border)">
+          <td style="padding:10px">Conducteur confirmé</td>
+          <td style="padding:10px;font-weight:600;color:var(--green)">0.50 g/L</td>
+          <td style="padding:10px">Amende 135€, retrait 6 pts</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border)">
+          <td style="padding:10px">Jeune conducteur (permis probatoire)</td>
+          <td style="padding:10px;font-weight:600;color:var(--green)">0.20 g/L</td>
+          <td style="padding:10px">Amende 135€, retrait 6 pts, annulation permis possible</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border)">
+          <td style="padding:10px">Délit (supérieur aux limites)</td>
+          <td style="padding:10px;font-weight:600;color:var(--red)">&gt; 0.80 g/L (ou &gt; 0.40 probatoire)</td>
+          <td style="padding:10px">2 ans prison, 4 500€, retrait 6 pts, suspension permis</td>
+        </tr>
+        <tr>
+          <td style="padding:10px">Refus de souffler</td>
+          <td style="padding:10px;font-weight:600;color:var(--red)">N/A</td>
+          <td style="padding:10px">2 ans prison, 4 500€, retrait 6 pts, suspension 3 ans</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" style="margin-top:16px;background:rgba(255,204,0,0.04);border-color:rgba(255,204,0,0.12)">
+    <h3 style="color:var(--yellow);font-size:15px;margin-bottom:12px">🚗 Vitesse — Limites par type de route</h3>
+    <table style="width:100%;border-collapse:collapse;font-size:13px;color:var(--text2)">
+      <thead>
+        <tr style="border-bottom:1px solid var(--border)">
+          <th style="padding:10px;text-align:left;color:var(--yellow);font-size:12px;text-transform:uppercase;letter-spacing:0.5px">Type de route</th>
+          <th style="padding:10px;text-align:center;color:var(--yellow);font-size:12px;text-transform:uppercase;letter-spacing:0.5px">Permis B normal</th>
+          <th style="padding:10px;text-align:center;color:var(--yellow);font-size:12px;text-transform:uppercase;letter-spacing:0.5px">Jeune conducteur</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px">Agglomération</td><td style="padding:10px;text-align:center;font-weight:600;color:var(--green)">50 km/h</td><td style="padding:10px;text-align:center;font-weight:600;color:var(--green)">50 km/h</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px">Route à chaussées séparées</td><td style="padding:10px;text-align:center;font-weight:600;color:var(--green)">110 km/h</td><td style="padding:10px;text-align:center;font-weight:600;color:var(--yellow)">100 km/h</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px">Route à double sens (sans séparateur)</td><td style="padding:10px;text-align:center;font-weight:600;color:var(--green)">80 km/h</td><td style="padding:10px;text-align:center;font-weight:600;color:var(--yellow)">80 km/h</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px">Autoroute (temps de pluie)</td><td style="padding:10px;text-align:center;font-weight:600;color:var(--yellow)">110 km/h</td><td style="padding:10px;text-align:center;font-weight:600;color:var(--yellow)">100 km/h</td></tr>
+        <tr><td style="padding:10px">Autoroute (temps sec)</td><td style="padding:10px;text-align:center;font-weight:600;color:var(--green)">130 km/h</td><td style="padding:10px;text-align:center;font-weight:600;color:var(--yellow)">110 km/h</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</div>
+
+<div class="footer">
+  <p>AUTO-ÉCOLE IMMERSIVE — Simulation de formation au code de la route</p>
+  <p style="margin-top:4px">Version complète — HTML autonome — Généré le 23/06/2026</p>
+</div>
+
+<script>
+function goTo(id){
+  document.getElementById(id)?.scrollIntoView({behavior:'smooth'});
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  event.target.classList.add('active');
+  document.querySelector('.nav-links').classList.remove('open');
+}
+// Highlight active section on scroll
+const sections=['onboarding','formation','quiz','signs','vehicle','tips'];
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      document.querySelectorAll('.nav-link').forEach(l=>{
+        l.classList.remove('active');
+        if(l.textContent.toLowerCase().includes(e.target.id.replace('lesson-','').substring(0,4)))
+          l.classList.add('active');
+      });
+    }
+  });
+},{threshold:0.2});
+sections.forEach(s=>{const el=document.getElementById(s);if(el)observer.observe(el);});
+</script>
+
+</body>
+</html>
